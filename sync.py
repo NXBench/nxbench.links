@@ -7,7 +7,7 @@ import urllib.request
 SOURCE_URL = "https://raw.githubusercontent.com/StarkillerVv/switch-ports-daily/main/CATALOGUE.md"
 OUTPUT_FILE = "ports.json"
 
-# Alias comunes para que Steam/Wikipedia encuentren siempre la carátula correcta
+# Alias comunes para mejorar la búsqueda automática
 GAME_ALIASES = {
     "gta v": "Grand Theft Auto V",
     "gta 5": "Grand Theft Auto V",
@@ -28,15 +28,40 @@ GAME_ALIASES = {
     "tf2": "Team Fortress 2",
 }
 
+# Carátulas fijas garantizadas (CDN oficial de Steam / Wikimedia)
+FIXED_COVERS = {
+    "grand theft auto v": "https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg",
+    "grand theft auto iv": "https://cdn.akamai.steamstatic.com/steam/apps/12210/header.jpg",
+    "grand theft auto san andreas": "https://cdn.akamai.steamstatic.com/steam/apps/12120/header.jpg",
+    "grand theft auto vice city": "https://cdn.akamai.steamstatic.com/steam/apps/12110/header.jpg",
+    "minecraft": "https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png",
+    "super mario 64": "https://upload.wikimedia.org/wikipedia/en/6/6a/Super_Mario_64_box_cover.jpg",
+    "the legend of zelda ocarina of time": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg",
+    "half-life 2": "https://cdn.akamai.steamstatic.com/steam/apps/220/header.jpg",
+    "portal": "https://cdn.akamai.steamstatic.com/steam/apps/400/header.jpg",
+    "portal 2": "https://cdn.akamai.steamstatic.com/steam/apps/620/header.jpg",
+    "hollow knight": "https://cdn.akamai.steamstatic.com/steam/apps/367520/header.jpg",
+    "celeste": "https://cdn.akamai.steamstatic.com/steam/apps/504230/header.jpg",
+    "undertale": "https://cdn.akamai.steamstatic.com/steam/apps/391540/header.jpg",
+    "cuphead": "https://cdn.akamai.steamstatic.com/steam/apps/268910/header.jpg",
+    "stardew valley": "https://cdn.akamai.steamstatic.com/steam/apps/413150/header.jpg",
+    "terraria": "https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg",
+}
 
-def fetch_json(url, timeout=6):
-    req = urllib.request.Request(url, headers={"User-Agent": "NXBenchLinks/1.0"})
+
+def fetch_json(url, timeout=8):
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/json",
+        },
+    )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
 def clean_game_title(raw_name):
-    # Quedarse solo con el nombre principal antes de comas, punto y coma, paréntesis o barras
     name = re.sub(r"\(.*?\)|\[.*?\]", "", raw_name)
     name = re.split(r"[,;/|—]", name)[0].strip()
     name = re.sub(r"[*_`\"']", "", name).strip()
@@ -48,6 +73,14 @@ def fetch_cover_image(game_name):
     clean_name = clean_game_title(game_name)
     if not clean_name:
         return ""
+
+    low = clean_name.lower()
+    # 0. Carátula fija si la tenemos (instantáneo y 100% fiable)
+    if low in FIXED_COVERS:
+        return FIXED_COVERS[low]
+    for key, cover_url in FIXED_COVERS.items():
+        if key in low:
+            return cover_url
 
     query = urllib.parse.quote(clean_name)
 
@@ -61,33 +94,22 @@ def fetch_cover_image(game_name):
         pass
 
     # 2. Respaldo en Wikipedia
-    try:
-        wiki_q = urllib.parse.quote(f"{clean_name} video game")
-        data = fetch_json(
-            f"https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch={wiki_q}"
-            f"&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json"
-        )
-        pages = data.get("query", {}).get("pages", {})
-        for page in pages.values():
-            thumb = page.get("thumbnail", {}).get("source")
-            if thumb:
-                return thumb
-    except Exception:
-        pass
+    for suffix in (" video game", ""):
+        try:
+            wiki_q = urllib.parse.quote(f"{clean_name}{suffix}")
+            data = fetch_json(
+                f"https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch={wiki_q}"
+                f"&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json"
+            )
+            pages = data.get("query", {}).get("pages", {})
+            for page in pages.values():
+                thumb = page.get("thumbnail", {}).get("source")
+                if thumb:
+                    return thumb
+        except Exception:
+            pass
 
     return ""
-
-
-def fetch_github_stars(repo_url):
-    m = re.match(r"https?://github\.com/([^/]+)/([^/?#]+)", repo_url or "")
-    if not m:
-        return 0
-    owner, repo = m.group(1), m.group(2).rstrip(".git")
-    try:
-        data = fetch_json(f"https://api.github.com/repos/{owner}/{repo}", timeout=5)
-        return int(data.get("stargazers_count", 0))
-    except Exception:
-        return 0
 
 
 def parse_markdown_catalogue(md_text):
@@ -135,7 +157,7 @@ def parse_markdown_catalogue(md_text):
         else:
             status = "WIP"
 
-        # Puntuación base por si la API de GitHub limita peticiones
+        # Puntuación base de popularidad
         base_pop = 0
         if "grand theft auto" in display_name.lower() or "minecraft" in display_name.lower():
             base_pop = 5000
@@ -186,7 +208,7 @@ def main():
     print(f"Buscando carátulas para {len(missing)} juegos...", flush=True)
 
     images_added = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as executor:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
         future_to_item = {executor.submit(fetch_cover_image, item["name"]): item for item in missing}
         for i, future in enumerate(concurrent.futures.as_completed(future_to_item), 1):
             item = future_to_item[future]
@@ -200,7 +222,6 @@ def main():
             if i % 25 == 0 or i == len(missing):
                 print(f"Carátulas: {i}/{len(missing)} ({images_added} encontradas)", flush=True)
 
-    # Ordenar por popularidad (estrellas / puntuación base)
     remote_items.sort(key=lambda x: (x.get("stars", 0), 1 if x.get("status") == "Jugable" else 0), reverse=True)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
