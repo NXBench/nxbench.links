@@ -530,7 +530,7 @@
     <strong>NXBench.Links</strong> · Catálogo comunitario de Nintendo Switch Ports & Homebrew · Hecho con ❤️ para la comunidad
   </footer>
 
-  <!-- Modal Sugerencia (Solo lectura pública -> Envía a GitHub Issues) -->
+  <!-- Modal Sugerencia -->
   <div class="modal-backdrop" id="suggestModal">
     <div class="modal">
       <div class="modal-header">
@@ -584,7 +584,7 @@
     </div>
   </div>
 
-  <!-- Modal Detalles (Solo lectura) -->
+  <!-- Modal Detalles -->
   <div class="modal-backdrop" id="detailModal">
     <div class="modal">
       <div class="modal-header">
@@ -648,15 +648,26 @@
       };
     }
 
-    function getStatusCategory(status) {
-      const s = (status || '').toLowerCase();
-      if (s.includes('jugable') || s.includes('playable') || s.includes('release') || s.includes('complete')) return 'playable';
-      if (s.includes('beta') || s.includes('alpha') || s.includes('partial')) return 'beta';
+    function getStatusCategory(p) {
+      const s = `${p.status || ''} ${p.description || ''}`.toLowerCase();
+      if (
+        s.includes('jugable') || s.includes('playable') || s.includes('working') ||
+        s.includes('release') || s.includes('complete') || s.includes('fully') ||
+        s.includes('stable') || s.includes('good') || s.includes('✅') || s.includes('🟢')
+      ) {
+        return 'playable';
+      }
+      if (
+        s.includes('beta') || s.includes('alpha') || s.includes('partial') ||
+        s.includes('testing') || s.includes('early') || s.includes('🟡') || s.includes('🟠')
+      ) {
+        return 'beta';
+      }
       return 'wip';
     }
 
-    function getBadgeClass(status) {
-      const cat = getStatusCategory(status);
+    function getBadgeClass(p) {
+      const cat = getStatusCategory(p);
       if (cat === 'playable') return 'badge-playable';
       if (cat === 'beta') return 'badge-beta';
       return 'badge-wip';
@@ -690,10 +701,10 @@
           const textBlob = `${p.name} ${p.author} ${p.description} ${p.platform} ${p.status}`.toLowerCase();
           const matchSearch = !search || textBlob.includes(search);
 
-          const pCat = getStatusCategory(p.status);
+          const pCat = getStatusCategory(p);
           const matchStatus = status === 'all' || pCat === status;
 
-          const pPlat = (p.platform || '').toLowerCase();
+          const pPlat = `${p.platform || ''} ${p.description || ''}`.toLowerCase();
           const matchPlatform =
             platform === 'all' ||
             (platform === 'pc' && (pPlat.includes('pc') || pPlat.includes('windows') || pPlat.includes('linux'))) ||
@@ -710,7 +721,7 @@
         filtered.sort((a, b) => b.name.localeCompare(a.name, 'es'));
       } else if (sort === 'status') {
         const order = { playable: 0, beta: 1, wip: 2 };
-        filtered.sort((a, b) => order[getStatusCategory(a.status)] - order[getStatusCategory(b.status)]);
+        filtered.sort((a, b) => order[getStatusCategory(a)] - order[getStatusCategory(b)]);
       }
 
       document.getElementById('statsBar').textContent =
@@ -728,7 +739,7 @@
               ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove(); this.nextElementSibling.style.display='block';"><span class="cover-placeholder" style="display:none;">${escapeHtml(getInitials(p.name))}</span>`
               : `<span class="cover-placeholder">${escapeHtml(getInitials(p.name))}</span>`
             }
-            <span class="badge cover-badge ${getBadgeClass(p.status)}">${escapeHtml(p.status)}</span>
+            <span class="badge cover-badge ${getBadgeClass(p)}">${escapeHtml(p.status)}</span>
           </div>
           <div class="card-body">
             <div>
