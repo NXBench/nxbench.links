@@ -512,7 +512,7 @@
         <option value="nativo">Motor nativo</option>
       </select>
       <select id="sortFilter">
-        <option value="default">Orden original</option>
+        <option value="popular" selected>Más populares</option>
         <option value="az">Nombre (A → Z)</option>
         <option value="za">Nombre (Z → A)</option>
         <option value="status">Por estado</option>
@@ -613,6 +613,7 @@
         performance: "60 FPS · 1080p Dock",
         repo: "https://github.com/",
         path: "sdmc:/switch/sm64/",
+        stars: 100,
         description: "Port nativo compilado para Nintendo Switch con soporte panorámico y texturas mejoradas."
       }
     ];
@@ -644,6 +645,7 @@
         performance: String(item.performance || item.version || ''),
         repo: String(item.repo || item.url || item.github || ''),
         path: String(item.path || item.requirements || ''),
+        stars: Number(item.stars || 0),
         description: String(item.description || item.notes || '')
       };
     }
@@ -715,7 +717,9 @@
           return matchSearch && matchStatus && matchPlatform;
         });
 
-      if (sort === 'az') {
+      if (sort === 'popular') {
+        filtered.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+      } else if (sort === 'az') {
         filtered.sort((a, b) => a.name.localeCompare(b.name, 'es'));
       } else if (sort === 'za') {
         filtered.sort((a, b) => b.name.localeCompare(a.name, 'es'));
