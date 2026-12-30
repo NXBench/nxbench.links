@@ -1,224 +1,516 @@
-import concurrent.futures
-import json
-import re
-import urllib.parse
-import urllib.request
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NXBench.Links — Switch Ports Catalogue</title>
+  <link rel="icon" type="image/png" href="./logo.png">
+  <style>
+    :root {
+      --bg: #080a10;
+      --surface: rgba(16, 20, 31, 0.92);
+      --surface-solid: #10141f;
+      --surface-hover: #171c2b;
+      --border: #232a3d;
+      --text: #f0f4f8;
+      --text-muted: #94a3b8;
+      --accent-red: #ff1e3c;
+      --accent-red-glow: rgba(255, 30, 60, 0.35);
+      --accent-white: #ffffff;
+    }
 
-SOURCE_URL = "https://raw.githubusercontent.com/StarkillerVv/switch-ports-daily/main/CATALOGUE.md"
-OUTPUT_FILE = "ports.json"
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
 
-# Alias comunes para mejorar la búsqueda automática
-GAME_ALIASES = {
-    "gta v": "Grand Theft Auto V",
-    "gta 5": "Grand Theft Auto V",
-    "gta iv": "Grand Theft Auto IV",
-    "gta 4": "Grand Theft Auto IV",
-    "gta sa": "Grand Theft Auto San Andreas",
-    "gta vc": "Grand Theft Auto Vice City",
-    "sm64": "Super Mario 64",
-    "oot": "The Legend of Zelda Ocarina of Time",
-    "mm": "The Legend of Zelda Majora's Mask",
-    "cod": "Call of Duty",
-    "nfsu2": "Need for Speed Underground 2",
-    "nfsmw": "Need for Speed Most Wanted",
-    "re2": "Resident Evil 2",
-    "re4": "Resident Evil 4",
-    "sh2": "Silent Hill 2",
-    "hl2": "Half-Life 2",
-    "tf2": "Team Fortress 2",
-}
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(255, 30, 60, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(255, 30, 60, 0.08) 0%, transparent 45%),
+        repeating-radial-gradient(circle at 0 0, transparent 0, var(--bg) 40px),
+        repeating-linear-gradient(rgba(255, 30, 60, 0.03), rgba(255, 30, 60, 0.03));
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
 
-# Carátulas fijas garantizadas (CDN oficial de Steam / Wikimedia)
-FIXED_COVERS = {
-    "grand theft auto v": "https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg",
-    "grand theft auto iv": "https://cdn.akamai.steamstatic.com/steam/apps/12210/header.jpg",
-    "grand theft auto san andreas": "https://cdn.akamai.steamstatic.com/steam/apps/12120/header.jpg",
-    "grand theft auto vice city": "https://cdn.akamai.steamstatic.com/steam/apps/12110/header.jpg",
-    "minecraft": "https://upload.wikimedia.org/wikipedia/en/5/51/Minecraft_cover.png",
-    "super mario 64": "https://upload.wikimedia.org/wikipedia/en/6/6a/Super_Mario_64_box_cover.jpg",
-    "the legend of zelda ocarina of time": "https://upload.wikimedia.org/wikipedia/en/5/57/The_Legend_of_Zelda_Ocarina_of_Time.jpg",
-    "half-life 2": "https://cdn.akamai.steamstatic.com/steam/apps/220/header.jpg",
-    "portal": "https://cdn.akamai.steamstatic.com/steam/apps/400/header.jpg",
-    "portal 2": "https://cdn.akamai.steamstatic.com/steam/apps/620/header.jpg",
-    "hollow knight": "https://cdn.akamai.steamstatic.com/steam/apps/367520/header.jpg",
-    "celeste": "https://cdn.akamai.steamstatic.com/steam/apps/504230/header.jpg",
-    "undertale": "https://cdn.akamai.steamstatic.com/steam/apps/391540/header.jpg",
-    "cuphead": "https://cdn.akamai.steamstatic.com/steam/apps/268910/header.jpg",
-    "stardew valley": "https://cdn.akamai.steamstatic.com/steam/apps/413150/header.jpg",
-    "terraria": "https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg",
-}
+    header {
+      background: rgba(8, 10, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 30, 60, 0.35);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.85rem 1.5rem;
+    }
 
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
 
-def fetch_json(url, timeout=8):
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: var(--text);
+    }
 
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px var(--accent-red-glow));
+    }
 
-def clean_game_title(raw_name):
-    name = re.sub(r"\(.*?\)|\[.*?\]", "", raw_name)
-    name = re.split(r"[,;/|—]", name)[0].strip()
-    name = re.sub(r"[*_`\"']", "", name).strip()
-    low = name.lower()
-    return GAME_ALIASES.get(low, name)
+    .brand-text h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
 
+    .brand-text h1 span { color: var(--accent-red); }
+    .brand-text small {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
 
-def fetch_cover_image(game_name):
-    clean_name = clean_game_title(game_name)
-    if not clean_name:
-        return ""
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-    low = clean_name.lower()
-    # 0. Carátula fija si la tenemos (instantáneo y 100% fiable)
-    if low in FIXED_COVERS:
-        return FIXED_COVERS[low]
-    for key, cover_url in FIXED_COVERS.items():
-        if key in low:
-            return cover_url
+    button, .btn {
+      background: var(--surface-solid);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+    }
 
-    query = urllib.parse.quote(clean_name)
+    button:hover, .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent-red);
+      box-shadow: 0 0 12px rgba(255, 30, 60, 0.25);
+    }
 
-    # 1. Buscar en Steam
-    try:
-        data = fetch_json(f"https://store.steampowered.com/api/storesearch/?term={query}&l=english&cc=US")
-        if data.get("total", 0) > 0:
-            app_id = data["items"][0]["id"]
-            return f"https://cdn.akamai.steamstatic.com/steam/apps/{app_id}/header.jpg"
-    except Exception:
-        pass
+    .btn-primary {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #fff;
+      box-shadow: 0 0 14px var(--accent-red-glow);
+    }
 
-    # 2. Respaldo en Wikipedia
-    for suffix in (" video game", ""):
-        try:
-            wiki_q = urllib.parse.quote(f"{clean_name}{suffix}")
-            data = fetch_json(
-                f"https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch={wiki_q}"
-                f"&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=500&format=json"
-            )
-            pages = data.get("query", {}).get("pages", {})
-            for page in pages.values():
-                thumb = page.get("thumbnail", {}).get("source")
-                if thumb:
-                    return thumb
-        except Exception:
-            pass
+    .btn-primary:hover {
+      background: #e01532;
+      border-color: #ff4761;
+    }
 
-    return ""
+    .hero-banner {
+      max-width: 1200px;
+      margin: 1.75rem auto 0;
+      padding: 0 1.5rem;
+    }
 
+    .banner-card {
+      background: linear-gradient(120deg, rgba(255, 30, 60, 0.18) 0%, rgba(16, 20, 31, 0.95) 55%);
+      border: 1px solid rgba(255, 30, 60, 0.4);
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
 
-def parse_markdown_catalogue(md_text):
-    items = []
-    seen = set()
+    .banner-left {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      max-width: 620px;
+    }
 
-    for line in md_text.splitlines():
-        stripped = line.strip()
-        if not stripped.startswith("|") or not stripped.endswith("|"):
-            continue
-        if re.match(r"^\|[\s\-:|]+\|$", stripped):
-            continue
+    .banner-left img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px var(--accent-red-glow));
+    }
 
-        cols = [c.strip() for c in stripped.strip("|").split("|")]
-        if len(cols) < 2:
-            continue
+    .banner-left h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
 
-        first_col = cols[0]
-        low_line = stripped.lower()
+    .banner-left p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
 
-        # Ignorar cabeceras y avisos / disclaimers
-        if first_col.lower() in ("game", "title", "name", "port", "juego", "nombre", "project"):
-            continue
-        if any(bad in low_line for bad in ("disclaimer", "social-media", "paid nsp", "ripped off", "telegram")):
-            continue
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-        link_match = re.search(r"\[([^\]]+)\]\((https?://[^)]+)\)", stripped)
-        name_match = re.search(r"\[([^\]]+)\]\(", first_col)
-        raw_name = name_match.group(1).strip() if name_match else re.sub(r"[*_`]", "", first_col).strip()
-        repo = link_match.group(2).strip() if link_match else ""
+    .social-btn {
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: transform 0.15s, filter 0.15s;
+    }
 
-        if not raw_name or raw_name.lower() in seen:
-            continue
-        seen.add(raw_name.lower())
+    .social-btn:hover { transform: translateY(-2px); filter: brightness(1.15); }
 
-        display_name = clean_game_title(raw_name) or raw_name
-        platform = re.sub(r"[*_`]", "", cols[1]).strip() if len(cols) > 1 and cols[1] else "PC"
-        full_text = " · ".join(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", c) for c in cols[1:] if c)
-        ft_low = full_text.lower()
+    .s-discord { background: #5865F2; }
+    .s-twitch { background: #9146FF; }
+    .s-youtube { background: #FF0000; }
+    .s-tiktok { background: #161823; border-color: #fe2c55; }
+    .s-ig { background: linear-gradient(45deg, #f09433, #dc2743, #bc1888); }
+    .s-reddit { background: #FF4500; }
 
-        if any(k in ft_low for k in ("playable", "working", "complete", "stable", "released", "✅", "🟢")):
-            status = "Jugable"
-        elif any(k in ft_low for k in ("beta", "alpha", "partial", "early", "testing", "🟡")):
-            status = "Beta"
-        else:
-            status = "WIP"
+    main {
+      max-width: 1200px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.5rem;
+    }
 
-        # Puntuación base de popularidad
-        base_pop = 0
-        if "grand theft auto" in display_name.lower() or "minecraft" in display_name.lower():
-            base_pop = 5000
-        elif status == "Jugable":
-            base_pop = 100
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
 
-        items.append({
-            "name": display_name,
-            "image": "",
-            "status": status,
-            "platform": platform[:40],
-            "author": "StarkillerVv / Comunidad",
-            "performance": "",
-            "repo": repo,
-            "path": "",
-            "stars": base_pop,
-            "description": full_text,
-        })
+    input[type="text"], select, textarea {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
 
-    return items
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 2px rgba(255, 30, 60, 0.2);
+    }
 
+    .search-input { flex: 1; min-width: 240px; }
 
-def main():
-    req = urllib.request.Request(SOURCE_URL, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=20) as response:
-        md_text = response.read().decode("utf-8", errors="replace")
+    .stats {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-    remote_items = parse_markdown_catalogue(md_text)
-    print(f"Entradas limpias detectadas en CATALOGUE.md: {len(remote_items)}", flush=True)
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
 
-    old_images = {}
-    try:
-        with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
-            old_data = json.load(f)
-            if isinstance(old_data, list):
-                for item in old_data:
-                    if item.get("name") and item.get("image"):
-                        old_images[clean_game_title(item["name"]).lower()] = item["image"]
-    except FileNotFoundError:
-        pass
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
 
-    for item in remote_items:
-        cached = old_images.get(item["name"].lower())
-        if cached:
-            item["image"] = cached
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-red);
+      box-shadow: 0 8px 24px rgba(255, 30, 60, 0.16);
+    }
 
-    missing = [item for item in remote_items if not item.get("image")]
-    print(f"Buscando carátulas para {len(missing)} juegos...", flush=True)
+    .card-cover {
+      width: 100%;
+      height: 150px;
+      background: linear-gradient(135deg, #161b29 0%, #241019 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+    }
 
-    images_added = 0
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
-        future_to_item = {executor.submit(fetch_cover_image, item["name"]): item for item in missing}
-        for i, future in enumerate(concurrent.futures.as_completed(future_to_item), 1):
-            item = future_to_item[future]
-            try:
-                cover = future.result()
-                if cover:
-                    item["image"] = cover
-                    images_added += 1
-            except Exception:
-                pass
+    .card-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-placeholder {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.2);
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .cover-badge {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-white);
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-playable { background: rgba(34, 197, 94, 0.22); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.45); }
+    .badge-beta { background: rgba(234, 179, 8, 0.22); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.45); }
+    .badge-wip { background: rgba(255, 30, 60, 0.22); color: #ff4761; border: 1px solid rgba(255, 30, 60, 0.5); }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .card-install-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .pill-direct {
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+
+    .pill-copy {
+      background: rgba(234, 179, 8, 0.12);
+      color: #facc15;
+      border: 1px solid rgba(234, 179, 8, 0.3);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-top: 0.5rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      background: rgba(8, 10, 16, 0.9);
+    }
+
+    footer strong { color: var(--accent-red); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface-solid);
+      border: 1px solid rgba(255, 30, 60, 0.45);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .modal-cover {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    .legal-notice {
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .legal-direct {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #dcfce7;
+    }
+
+    .legal-direct .legal-title {
+      color: #4ade80;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legal-copy {
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #fef3c7;
+    }
+
+    .legal-copy .legal-title {
+      color: #facc15;
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legal-disclaimer {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-group label { font-size: 0.85rem; color: var(--text-muted); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .helper-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: rgba(255, 30,
             if i % 25 == 0 or i == len(missing):
                 print(f"Carátulas: {i}/{len(missing)} ({images_added} encontradas)", flush=True)
 
