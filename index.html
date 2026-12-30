@@ -14,9 +14,6 @@
       --text-muted: #8b949e;
       --accent-red: #ff3b5c;
       --accent-cyan: #00d2ff;
-      --status-playable: #2ea043;
-      --status-beta: #d29922;
-      --status-wip: #ff3b5c;
     }
 
     * {
@@ -34,8 +31,7 @@
     }
 
     header {
-      background: rgba(20, 25, 35, 0.85);
-      backdrop-filter: blur(10px);
+      background: rgba(20, 25, 35, 0.9);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -60,8 +56,8 @@
     }
 
     .brand-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       background: linear-gradient(135deg, var(--accent-red) 50%, var(--accent-cyan) 50%);
       display: inline-block;
@@ -70,7 +66,6 @@
     .brand h1 {
       font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
     }
 
     .brand span {
@@ -92,7 +87,6 @@
       cursor: pointer;
       font-size: 0.875rem;
       font-weight: 600;
-      transition: all 0.2s;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -112,7 +106,6 @@
 
     .btn-primary:hover {
       background: #e62e4d;
-      border-color: #e62e4d;
     }
 
     main {
@@ -125,7 +118,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     input[type="text"], select, textarea {
@@ -150,4 +143,544 @@
     .stats {
       color: var(--text-muted);
       font-size: 0.85rem;
-      margin-
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-playable { background: rgba(46, 160, 67, 0.2); color: #3fb950; border: 1px solid rgba(46, 160, 67, 0.4); }
+    .badge-beta { background: rgba(210, 153, 34, 0.2); color: #d29922; border: 1px solid rgba(210, 153, 34, 0.4); }
+    .badge-wip { background: rgba(255, 59, 92, 0.2); color: #ff5c77; border: 1px solid rgba(255, 59, 92, 0.4); }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: #c9d1d9;
+      margin-top: 0.65rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .detail-row {
+      font-size: 0.9rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(35, 43, 59, 0.6);
+    }
+
+    .detail-row strong {
+      color: var(--accent-cyan);
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon"></span>
+        <h1>Switch Ports <span>Catalogue</span></h1>
+      </div>
+      <div class="actions">
+        <button id="btnAdd" class="btn-primary">+ Añadir Port</button>
+        <button id="btnExport">Exportar JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          Importar JSON
+          <input type="file" id="fileImport" accept=".json" style="display:none;">
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, autor o descripción...">
+      <select id="statusFilter">
+        <option value="all">Todos los estados</option>
+        <option value="Jugable">Jugable</option>
+        <option value="Beta">Beta</option>
+        <option value="WIP">WIP</option>
+      </select>
+      <select id="platformFilter">
+        <option value="all">Todos los orígenes</option>
+        <option value="PC">PC</option>
+        <option value="Consola Retro">Consola Retro</option>
+        <option value="Android">Android</option>
+        <option value="Motor nativo">Motor nativo</option>
+      </select>
+    </div>
+
+    <div class="stats" id="statsBar">Cargando catálogo...</div>
+    <div class="grid" id="portsGrid"></div>
+  </main>
+
+  <div class="modal-backdrop" id="formModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="formModalTitle">Añadir nuevo port</h2>
+        <button type="button" onclick="closeModal('formModal')">✕</button>
+      </div>
+      <form id="portForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+        <input type="hidden" id="editIndex">
+        <div class="form-group">
+          <label>Nombre del juego / port *</label>
+          <input type="text" id="fName" required placeholder="Ej: Grand Theft Auto V (Port)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Estado *</label>
+            <select id="fStatus">
+              <option value="Jugable">Jugable</option>
+              <option value="Beta">Beta</option>
+              <option value="WIP">WIP</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Origen *</label>
+            <select id="fPlatform">
+              <option value="PC">PC</option>
+              <option value="Consola Retro">Consola Retro</option>
+              <option value="Android">Android</option>
+              <option value="Motor nativo">Motor nativo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Autor / Equipo</label>
+            <input type="text" id="fAuthor" placeholder="Ej: Comunidad Homebrew">
+          </div>
+          <div class="form-group">
+            <label>Versión / Rendimiento</label>
+            <input type="text" id="fPerformance" placeholder="Ej: v1.0 · 30-60 FPS">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>URL del Repositorio (GitHub)</label>
+          <input type="text" id="fRepo" placeholder="https://github.com/usuario/repo">
+        </div>
+        <div class="form-group">
+          <label>Requisitos / Ruta en SD</label>
+          <input type="text" id="fPath" placeholder="Ej: sdmc:/switch/juego/">
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <textarea id="fDesc" rows="3" placeholder="Detalles sobre el port..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="closeModal('formModal')">Cancelar</button>
+          <button type="submit" class="btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="dTitle">Título</h2>
+        <button type="button" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="dContent"></div>
+      <div class="modal-footer">
+        <a id="dRepoBtn" href="#" target="_blank" rel="noopener" class="btn">Ver Repositorio</a>
+        <button type="button" id="dEditBtn">Editar</button>
+        <button type="button" id="dDeleteBtn" style="color:var(--accent-red); border-color:var(--accent-red);">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'switch_ports_catalogue_v1';
+    let ports = [];
+    let currentDetailIndex = null;
+
+    const defaultPorts = [
+      {
+        name: "Ejemplo: Super Mario 64 (Render96)",
+        status: "Jugable",
+        platform: "Consola Retro",
+        author: "Comunidad",
+        performance: "60 FPS · 1080p Dock",
+        repo: "https://github.com/",
+        path: "sdmc:/switch/sm64/",
+        description: "Port nativo compilado para Nintendo Switch con soporte panorámico y texturas mejoradas."
+      }
+    ];
+
+    async function loadCatalogue() {
+      try {
+        const res = await fetch('./ports.json', { cache: 'no-store' });
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (Array.isArray(remoteData) && remoteData.length > 0) {
+            ports = remoteData.map(normalizeItem);
+            saveLocal();
+            render();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          ports = JSON.parse(saved);
+        } catch (e) {
+          ports = [...defaultPorts];
+        }
+      } else {
+        ports = [...defaultPorts];
+      }
+      render();
+    }
+
+    function normalizeItem(item) {
+      return {
+        name: item.name || item.title || 'Sin título',
+        status: item.status || 'Jugable',
+        platform: item.platform || item.origin || 'PC',
+        author: item.author || item.dev || 'Comunidad',
+        performance: item.performance || item.version || '',
+        repo: item.repo || item.url || item.github || '',
+        path: item.path || item.requirements || '',
+        description: item.description || item.notes || ''
+      };
+    }
+
+    function saveLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(ports));
+    }
+
+    function getBadgeClass(status) {
+      const s = (status || '').toLowerCase();
+      if (s.includes('jugable') || s.includes('playable')) return 'badge-playable';
+      if (s.includes('beta')) return 'badge-beta';
+      return 'badge-wip';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const grid = document.getElementById('portsGrid');
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const status = document.getElementById('statusFilter').value;
+      const platform = document.getElementById('platformFilter').value;
+
+      const filtered = ports
+        .map((p, index) => ({ ...p, _index: index }))
+        .filter(p => {
+          const matchSearch =
+            (p.name || '').toLowerCase().includes(search) ||
+            (p.author || '').toLowerCase().includes(search) ||
+            (p.description || '').toLowerCase().includes(search);
+          const matchStatus = status === 'all' || p.status === status;
+          const matchPlatform = platform === 'all' || p.platform === platform;
+          return matchSearch && matchStatus && matchPlatform;
+        });
+
+      document.getElementById('statsBar').textContent =
+        `Mostrando ${filtered.length} de ${ports.length} ports en el catálogo.`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">No se encontraron ports con esos filtros.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card" onclick="openDetail(${p._index})">
+          <div>
+            <div class="card-header">
+              <h3 class="card-title">${escapeHtml(p.name)}</h3>
+              <span class="badge ${getBadgeClass(p.status)}">${escapeHtml(p.status)}</span>
+            </div>
+            <div class="card-meta">
+              ${escapeHtml(p.platform)} ${p.author ? '· ' + escapeHtml(p.author) : ''}
+            </div>
+            <p class="card-desc">
+              ${escapeHtml(p.description || 'Sin descripción disponible.')}
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>${escapeHtml(p.performance || 'Ver detalles')}</span>
+            <span style="color:var(--accent-cyan);">Abrir →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openDetail(index) {
+      currentDetailIndex = index;
+      const p = ports[index];
+      document.getElementById('dTitle').textContent = p.name;
+      document.getElementById('dContent').innerHTML = `
+        <div class="detail-row"><strong>Estado:</strong> ${escapeHtml(p.status)}</div>
+        <div class="detail-row"><strong>Origen:</strong> ${escapeHtml(p.platform)}</div>
+        <div class="detail-row"><strong>Autor:</strong> ${escapeHtml(p.author || 'No especificado')}</div>
+        <div class="detail-row"><strong>Versión / Rendimiento:</strong> ${escapeHtml(p.performance || 'No especificado')}</div>
+        <div class="detail-row"><strong>Requisitos / Ruta SD:</strong> <code>${escapeHtml(p.path || 'No especificada')}</code></div>
+        <p style="margin-top:0.75rem; color:#c9d1d9; font-size:0.95rem;">${escapeHtml(p.description || 'Sin descripción.')}</p>
+      `;
+
+      const repoBtn = document.getElementById('dRepoBtn');
+      if (p.repo) {
+        repoBtn.href = p.repo;
+        repoBtn.style.display = 'inline-flex';
+      } else {
+        repoBtn.style.display = 'none';
+      }
+
+      openModal('detailModal');
+    }
+
+    document.getElementById('btnAdd').addEventListener('click', () => {
+      document.getElementById('formModalTitle').textContent = 'Añadir nuevo port';
+      document.getElementById('portForm').reset();
+      document.getElementById('editIndex').value = '';
+      openModal('formModal');
+    });
+
+    document.getElementById('dEditBtn').addEventListener('click', () => {
+      if (currentDetailIndex === null) return;
+      const p = ports[currentDetailIndex];
+      document.getElementById('formModalTitle').textContent = 'Editar port';
+      document.getElementById('editIndex').value = currentDetailIndex;
+      document.getElementById('fName').value = p.name || '';
+      document.getElementById('fStatus').value = p.status || 'Jugable';
+      document.getElementById('fPlatform').value = p.platform || 'PC';
+      document.getElementById('fAuthor').value = p.author || '';
+      document.getElementById('fPerformance').value = p.performance || '';
+      document.getElementById('fRepo').value = p.repo || '';
+      document.getElementById('fPath').value = p.path || '';
+      document.getElementById('fDesc').value = p.description || '';
+      closeModal('detailModal');
+      openModal('formModal');
+    });
+
+    document.getElementById('dDeleteBtn').addEventListener('click', () => {
+      if (currentDetailIndex === null) return;
+      if (confirm('¿Seguro que quieres eliminar este port del catálogo local?')) {
+        ports.splice(currentDetailIndex, 1);
+        saveLocal();
+        closeModal('detailModal');
+        render();
+      }
+    });
+
+    document.getElementById('portForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = document.getElementById('editIndex').value;
+      const entry = {
+        name: document.getElementById('fName').value.trim(),
+        status: document.getElementById('fStatus').value,
+        platform: document.getElementById('fPlatform').value,
+        author: document.getElementById('fAuthor').value.trim(),
+        performance: document.getElementById('fPerformance').value.trim(),
+        repo: document.getElementById('fRepo').value.trim(),
+        path: document.getElementById('fPath').value.trim(),
+        description: document.getElementById('fDesc').value.trim()
+      };
+
+      if (idx === '') {
+        ports.unshift(entry);
+      } else {
+        ports[Number(idx)] = entry;
+      }
+
+      saveLocal();
+      closeModal('formModal');
+      render();
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(ports, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ports.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('fileImport').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) {
+            ports = data.map(normalizeItem);
+            saveLocal();
+            render();
+            alert('Catálogo importado correctamente.');
+          }
+        } catch (err) {
+          alert('El archivo no es un JSON válido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    ['searchInput', 'statusFilter', 'platformFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    loadCatalogue();
+  </script>
+</body>
+</html>
