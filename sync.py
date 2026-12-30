@@ -7,6 +7,27 @@ import urllib.request
 SOURCE_URL = "https://raw.githubusercontent.com/StarkillerVv/switch-ports-daily/main/CATALOGUE.md"
 OUTPUT_FILE = "ports.json"
 
+# Alias comunes para que Steam/Wikipedia encuentren siempre la carátula correcta
+GAME_ALIASES = {
+    "gta v": "Grand Theft Auto V",
+    "gta 5": "Grand Theft Auto V",
+    "gta iv": "Grand Theft Auto IV",
+    "gta 4": "Grand Theft Auto IV",
+    "gta sa": "Grand Theft Auto San Andreas",
+    "gta vc": "Grand Theft Auto Vice City",
+    "sm64": "Super Mario 64",
+    "oot": "The Legend of Zelda Ocarina of Time",
+    "mm": "The Legend of Zelda Majora's Mask",
+    "cod": "Call of Duty",
+    "nfsu2": "Need for Speed Underground 2",
+    "nfsmw": "Need for Speed Most Wanted",
+    "re2": "Resident Evil 2",
+    "re4": "Resident Evil 4",
+    "sh2": "Silent Hill 2",
+    "hl2": "Half-Life 2",
+    "tf2": "Team Fortress 2",
+}
+
 
 def fetch_json(url, timeout=6):
     req = urllib.request.Request(url, headers={"User-Agent": "NXBenchLinks/1.0"})
@@ -14,10 +35,19 @@ def fetch_json(url, timeout=6):
         return json.loads(resp.read().decode("utf-8"))
 
 
+def clean_game_title(raw_name):
+    # Quedarse solo con el nombre principal antes de comas, punto y coma, paréntesis o barras
+    name = re.sub(r"\(.*?\)|\[.*?\]", "", raw_name)
+    name = re.split(r"[,;/|—]", name)[0].strip()
+    name = re.sub(r"[*_`\"']", "", name).strip()
+    low = name.lower()
+    return GAME_ALIASES.get(low, name)
+
+
 def fetch_cover_image(game_name):
-    clean_name = re.sub(r"\(.*?\)|\[.*?\]", "", game_name).split(" - ")[0].split(":")[0].strip()
+    clean_name = clean_game_title(game_name)
     if not clean_name:
-        clean_name = game_name.strip()
+        return ""
 
     query = urllib.parse.quote(clean_name)
 
@@ -48,6 +78,18 @@ def fetch_cover_image(game_name):
     return ""
 
 
+def fetch_github_stars(repo_url):
+    m = re.match(r"https?://github\.com/([^/]+)/([^/?#]+)", repo_url or "")
+    if not m:
+        return 0
+    owner, repo = m.group(1), m.group(2).rstrip(".git")
+    try:
+        data = fetch_json(f"https://api.github.com/repos/{owner}/{repo}", timeout=5)
+        return int(data.get("stargazers_count", 0))
+    except Exception:
+        return 0
+
+
 def parse_markdown_catalogue(md_text):
     items = []
     seen = set()
@@ -64,28 +106,28 @@ def parse_markdown_catalogue(md_text):
             continue
 
         first_col = cols[0]
+        low_line = stripped.lower()
+
+        # Ignorar cabeceras y avisos / disclaimers
         if first_col.lower() in ("game", "title", "name", "port", "juego", "nombre", "project"):
             continue
-
-        # Saltar filas de avisos o disclaimers del principio del catálogo
-        if "disclaimer" in stripped.lower() or "social-media" in first_col.lower():
+        if any(bad in low_line for bad in ("disclaimer", "social-media", "paid nsp", "ripped off", "telegram")):
             continue
 
         link_match = re.search(r"\[([^\]]+)\]\((https?://[^)]+)\)", stripped)
         name_match = re.search(r"\[([^\]]+)\]\(", first_col)
-        name = name_match.group(1).strip() if name_match else re.sub(r"[*_`]", "", first_col).strip()
+        raw_name = name_match.group(1).strip() if name_match else re.sub(r"[*_`]", "", first_col).strip()
         repo = link_match.group(2).strip() if link_match else ""
 
-        if not name or name.lower() in seen:
+        if not raw_name or raw_name.lower() in seen:
             continue
-        seen.add(name.lower())
+        seen.add(raw_name.lower())
 
-        # Columna 1 = plataforma/año, Columna 2 = método, resto = notas/estado
+        display_name = clean_game_title(raw_name) or raw_name
         platform = re.sub(r"[*_`]", "", cols[1]).strip() if len(cols) > 1 and cols[1] else "PC"
         full_text = " · ".join(re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", c) for c in cols[1:] if c)
         ft_low = full_text.lower()
 
-        # Detectar el estado real leyendo toda la fila
         if any(k in ft_low for k in ("playable", "working", "complete", "stable", "released", "✅", "🟢")):
             status = "Jugable"
         elif any(k in ft_low for k in ("beta", "alpha", "partial", "early", "testing", "🟡")):
@@ -93,8 +135,15 @@ def parse_markdown_catalogue(md_text):
         else:
             status = "WIP"
 
+        # Puntuación base por si la API de GitHub limita peticiones
+        base_pop = 0
+        if "grand theft auto" in display_name.lower() or "minecraft" in display_name.lower():
+            base_pop = 5000
+        elif status == "Jugable":
+            base_pop = 100
+
         items.append({
-            "name": name,
+            "name": display_name,
             "image": "",
             "status": status,
             "platform": platform[:40],
@@ -102,6 +151,7 @@ def parse_markdown_catalogue(md_text):
             "performance": "",
             "repo": repo,
             "path": "",
+            "stars": base_pop,
             "description": full_text,
         })
 
@@ -116,7 +166,6 @@ def main():
     remote_items = parse_markdown_catalogue(md_text)
     print(f"Entradas limpias detectadas en CATALOGUE.md: {len(remote_items)}", flush=True)
 
-    # Cargar caché de imágenes si ya existe un ports.json anterior
     old_images = {}
     try:
         with open(OUTPUT_FILE, "r", encoding="utf-8") as f:
@@ -124,7 +173,7 @@ def main():
             if isinstance(old_data, list):
                 for item in old_data:
                     if item.get("name") and item.get("image"):
-                        old_images[item["name"].lower()] = item["image"]
+                        old_images[clean_game_title(item["name"]).lower()] = item["image"]
     except FileNotFoundError:
         pass
 
@@ -149,16 +198,15 @@ def main():
             except Exception:
                 pass
             if i % 25 == 0 or i == len(missing):
-                print(f"Progreso: {i}/{len(missing)} ({images_added} carátulas encontradas)", flush=True)
+                print(f"Carátulas: {i}/{len(missing)} ({images_added} encontradas)", flush=True)
+
+    # Ordenar por popularidad (estrellas / puntuación base)
+    remote_items.sort(key=lambda x: (x.get("stars", 0), 1 if x.get("status") == "Jugable" else 0), reverse=True)
 
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         json.dump(remote_items, f, ensure_ascii=False, indent=2)
 
-    print(
-        f"Listo: {OUTPUT_FILE} regenerado con {len(remote_items)} ports "
-        f"({images_added} carátulas nuevas).",
-        flush=True,
-    )
+    print(f"Listo: {OUTPUT_FILE} guardado con {len(remote_items)} ports.", flush=True)
 
 
 if __name__ == "__main__":
