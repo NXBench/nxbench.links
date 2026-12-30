@@ -510,17 +510,440 @@
     .helper-text {
       font-size: 0.82rem;
       color: var(--text-muted);
-      background: rgba(255, 30,
-            if i % 25 == 0 or i == len(missing):
-                print(f"Carátulas: {i}/{len(missing)} ({images_added} encontradas)", flush=True)
+      background: rgba(255, 30, 60, 0.08);
+      border: 1px solid rgba(255, 30, 60, 0.25);
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+    }
 
-    remote_items.sort(key=lambda x: (x.get("stars", 0), 1 if x.get("status") == "Jugable" else 0), reverse=True)
+    .detail-row {
+      font-size: 0.9rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(35, 42, 61, 0.7);
+    }
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(remote_items, f, ensure_ascii=False, indent=2)
+    .detail-row strong { color: var(--accent-red); }
 
-    print(f"Listo: {OUTPUT_FILE} guardado con {len(remote_items)} ports.", flush=True)
+    @media (max-width: 680px) {
+      .form-row { grid-template-columns: 1fr; }
+      .banner-left { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
 
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <img src="./logo.png" alt="Logo NXBench" onerror="this.style.display='none'">
+        <div class="brand-text">
+          <h1>NXBench<span>.Links</span></h1>
+          <small>Switch Ports & Homebrew Catalogue</small>
+        </div>
+      </a>
+      <div class="actions">
+        <button id="btnSuggest" class="btn-primary">+ Sugerir Port</button>
+        <a href="https://discord.com/invite/H8WzXTuN4" target="_blank" rel="noopener" class="btn">Discord</a>
+      </div>
+    </div>
+  </header>
 
-if __name__ == "__main__":
-    main()
+  <section class="hero-banner">
+    <div class="banner-card">
+      <div class="banner-left">
+        <img src="./logo.png" alt="NXBench Comunidad" onerror="this.style.display='none'">
+        <div>
+          <h2>Comunidad oficial de NXBench</h2>
+          <p>Todos los enlaces, ports, herramientas y recursos de los vídeos en un solo sitio. Únete al Discord y síguenos en redes.</p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="https://discord.com/invite/H8WzXTuN4" target="_blank" rel="noopener" class="social-btn s-discord">Discord</a>
+        <a href="https://www.twitch.tv/nxbench" target="_blank" rel="noopener" class="social-btn s-twitch">Twitch</a>
+        <a href="https://www.youtube.com/@nxbench1" target="_blank" rel="noopener" class="social-btn s-youtube">YouTube</a>
+        <a href="https://www.tiktok.com/@nxbench" target="_blank" rel="noopener" class="social-btn s-tiktok">TikTok</a>
+        <a href="https://www.instagram.com/nxbench/" target="_blank" rel="noopener" class="social-btn s-ig">Instagram</a>
+        <a href="https://www.reddit.com/user/Wise-Reach2673/" target="_blank" rel="noopener" class="social-btn s-reddit">Reddit</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre, autor o descripción...">
+      <select id="statusFilter">
+        <option value="all">Todos los estados</option>
+        <option value="playable">Jugable</option>
+        <option value="beta">Beta</option>
+        <option value="wip">WIP / En desarrollo</option>
+      </select>
+      <select id="platformFilter">
+        <option value="all">Todos los orígenes</option>
+        <option value="pc">PC</option>
+        <option value="retro">Consola Retro</option>
+        <option value="android">Android</option>
+        <option value="nativo">Motor nativo</option>
+      </select>
+      <select id="sortFilter">
+        <option value="popular" selected>Más populares</option>
+        <option value="az">Nombre (A → Z)</option>
+        <option value="za">Nombre (Z → A)</option>
+        <option value="status">Por estado</option>
+      </select>
+    </div>
+
+    <div class="stats">
+      <span id="statsBar">Cargando catálogo...</span>
+      <span>Sincronizado diariamente con GitHub Actions</span>
+    </div>
+    <div class="grid" id="portsGrid"></div>
+  </main>
+
+  <footer>
+    <strong>NXBench.Links</strong> · Catálogo comunitario de Nintendo Switch Ports & Homebrew · Hecho con ❤️ para la comunidad
+    <div style="margin-top:0.35rem; font-size:0.75rem; opacity:0.8;">
+      Aviso legal: Esta página no aloja ni distribuye juegos comerciales, ROMs ni archivos con derechos de autor.
+    </div>
+  </footer>
+
+  <!-- Modal Sugerencia -->
+  <div class="modal-backdrop" id="suggestModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Sugerir un nuevo port</h2>
+        <button type="button" onclick="closeModal('suggestModal')">✕</button>
+      </div>
+      <div class="helper-text">
+        Los ports sugeridos se revisan antes de publicarse en el catálogo oficial. Al pulsar enviar se abrirá una solicitud en nuestro GitHub con los datos ya rellenados.
+      </div>
+      <form id="suggestForm" style="display:flex; flex-direction:column; gap:0.85rem;">
+        <div class="form-group">
+          <label>Nombre del juego / port *</label>
+          <input type="text" id="sName" required placeholder="Ej: Grand Theft Auto V (Port)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Estado estimado *</label>
+            <select id="sStatus">
+              <option value="Jugable">Jugable</option>
+              <option value="Beta">Beta</option>
+              <option value="WIP">WIP / En desarrollo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Origen *</label>
+            <select id="sPlatform">
+              <option value="PC">PC</option>
+              <option value="Consola Retro">Consola Retro</option>
+              <option value="Android">Android</option>
+              <option value="Motor nativo">Motor nativo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Enlace oficial / Repositorio (GitHub) *</label>
+          <input type="text" id="sRepo" required placeholder="https://github.com/usuario/repo">
+        </div>
+        <div class="form-group">
+          <label>URL de carátula / logo (opcional)</label>
+          <input type="text" id="sImage" placeholder="https://.../caratula.jpg">
+        </div>
+        <div class="form-group">
+          <label>Notas, versión o rendimiento (opcional)</label>
+          <textarea id="sDesc" rows="3" placeholder="Ej: Funciona a 60 FPS en dock, requiere archivos del juego original..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <a href="https://discord.com/invite/H8WzXTuN4" target="_blank" rel="noopener" class="btn">Sugerir en Discord</a>
+          <button type="submit" class="btn-primary">Enviar sugerencia en GitHub</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalles -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="dTitle">Título</h2>
+        <button type="button" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div id="dContent"></div>
+      <div class="modal-footer">
+        <button type="button" onclick="closeModal('detailModal')">Cerrar</button>
+        <a id="dRepoBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary">Ver Repositorio / Enlace</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GITHUB_REPO = 'NXBench/nxbench.links';
+    let ports = [];
+
+    const defaultPorts = [
+      {
+        name: "Ejemplo: Super Mario 64 (Render96)",
+        image: "",
+        status: "Jugable",
+        platform: "Consola Retro",
+        author: "Comunidad",
+        performance: "60 FPS · 1080p Dock",
+        repo: "https://github.com/",
+        path: "sdmc:/switch/sm64/",
+        stars: 100,
+        description: "Port nativo compilado para Nintendo Switch con soporte panorámico. Requiere own copy / ROM original."
+      }
+    ];
+
+    async function loadCatalogue() {
+      try {
+        const res = await fetch('./ports.json', { cache: 'no-store' });
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (Array.isArray(remoteData) && remoteData.length > 0) {
+            ports = remoteData.map(normalizeItem);
+            render();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      ports = [...defaultPorts];
+      render();
+    }
+
+    function normalizeItem(item) {
+      return {
+        name: String(item.name || item.title || 'Sin título'),
+        image: String(item.image || item.cover || item.icon || item.logo || ''),
+        status: String(item.status || 'Jugable'),
+        platform: String(item.platform || item.origin || 'PC'),
+        author: String(item.author || item.dev || 'Comunidad'),
+        performance: String(item.performance || item.version || ''),
+        repo: String(item.repo || item.url || item.github || ''),
+        path: String(item.path || item.requirements || ''),
+        stars: Number(item.stars || 0),
+        description: String(item.description || item.notes || '')
+      };
+    }
+
+    function getStatusCategory(p) {
+      const s = `${p.status || ''} ${p.description || ''}`.toLowerCase();
+      if (
+        s.includes('jugable') || s.includes('playable') || s.includes('working') ||
+        s.includes('release') || s.includes('complete') || s.includes('fully') ||
+        s.includes('stable') || s.includes('good') || s.includes('✅') || s.includes('🟢')
+      ) {
+        return 'playable';
+      }
+      if (
+        s.includes('beta') || s.includes('alpha') || s.includes('partial') ||
+        s.includes('testing') || s.includes('early') || s.includes('🟡') || s.includes('🟠')
+      ) {
+        return 'beta';
+      }
+      return 'wip';
+    }
+
+    function requiresOwnCopy(p) {
+      const text = `${p.description || ''} ${p.path || ''}`.toLowerCase();
+      const keywords = [
+        'own copy', 'own game', 'original game', 'bring your own', 'byo',
+        'retail', 'disc copy', 'game files', 'data files', 'assets',
+        'rom ', 'iso ', 'apk ', 'copia original', 'copia personal',
+        'archivos del juego', 'requiere archivos', 'tu propia copia'
+      ];
+      return keywords.some(k => text.includes(k));
+    }
+
+    function getBadgeClass(p) {
+      const cat = getStatusCategory(p);
+      if (cat === 'playable') return 'badge-playable';
+      if (cat === 'beta') return 'badge-beta';
+      return 'badge-wip';
+    }
+
+    function getInitials(name) {
+      const clean = (name || '?').replace(/[^a-zA-Z0-9\s]/g, '').trim();
+      const words = clean.split(/\s+/).filter(Boolean);
+      if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase() || 'NX';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      const grid = document.getElementById('portsGrid');
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+      const status = document.getElementById('statusFilter').value;
+      const platform = document.getElementById('platformFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+
+      let filtered = ports
+        .map((p, index) => ({ ...p, _index: index }))
+        .filter(p => {
+          const textBlob = `${p.name} ${p.author} ${p.description} ${p.platform} ${p.status}`.toLowerCase();
+          const matchSearch = !search || textBlob.includes(search);
+
+          const pCat = getStatusCategory(p);
+          const matchStatus = status === 'all' || pCat === status;
+
+          const pPlat = `${p.platform || ''} ${p.description || ''}`.toLowerCase();
+          const matchPlatform =
+            platform === 'all' ||
+            (platform === 'pc' && (pPlat.includes('pc') || pPlat.includes('windows') || pPlat.includes('linux'))) ||
+            (platform === 'retro' && (pPlat.includes('retro') || pPlat.includes('n64') || pPlat.includes('ps') || pPlat.includes('consola') || pPlat.includes('snes') || pPlat.includes('gba'))) ||
+            (platform === 'android' && pPlat.includes('android')) ||
+            (platform === 'nativo' && (pPlat.includes('nativo') || pPlat.includes('native') || pPlat.includes('engine') || pPlat.includes('motor')));
+
+          return matchSearch && matchStatus && matchPlatform;
+        });
+
+      if (sort === 'popular') {
+        filtered.sort((a, b) => (b.stars || 0) - (a.stars || 0));
+      } else if (sort === 'az') {
+        filtered.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+      } else if (sort === 'za') {
+        filtered.sort((a, b) => b.name.localeCompare(a.name, 'es'));
+      } else if (sort === 'status') {
+        const order = { playable: 0, beta: 1, wip: 2 };
+        filtered.sort((a, b) => order[getStatusCategory(a)] - order[getStatusCategory(b)]);
+      }
+
+      document.getElementById('statsBar').textContent =
+        `Mostrando ${filtered.length} de ${ports.length} ports en el catálogo.`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty">No se encontraron ports con esos filtros. Prueba a seleccionar "Todos los estados" o "Todos los orígenes".</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const needsCopy = requiresOwnCopy(p);
+        return `
+          <article class="card" onclick="openDetail(${p._index})">
+            <div class="card-cover">
+              ${p.image
+                ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.remove(); this.nextElementSibling.style.display='block';"><span class="cover-placeholder" style="display:none;">${escapeHtml(getInitials(p.name))}</span>`
+                : `<span class="cover-placeholder">${escapeHtml(getInitials(p.name))}</span>`
+              }
+              <span class="badge cover-badge ${getBadgeClass(p)}">${escapeHtml(p.status)}</span>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">${escapeHtml(p.name)}</h3>
+                <div class="card-meta">
+                  ${escapeHtml(p.platform)} ${p.author ? '· ' + escapeHtml(p.author) : ''}
+                </div>
+                <span class="card-install-pill ${needsCopy ? 'pill-copy' : 'pill-direct'}">
+                  ${needsCopy ? '⚠️ Requiere copia original' : '✅ Instalable directo'}
+                </span>
+                <p class="card-desc">
+                  ${escapeHtml(p.description || 'Sin descripción disponible.')}
+                </p>
+              </div>
+              <div class="card-footer">
+                <span>${escapeHtml(p.performance || 'Ver detalles')}</span>
+                <span style="color:var(--accent-red); font-weight:700;">Abrir →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openDetail(index) {
+      const p = ports[index];
+      const needsCopy = requiresOwnCopy(p);
+
+      const installNoticeHtml = needsCopy
+        ? `
+          <div class="legal-notice legal-copy">
+            <div class="legal-title">⚠️ Requiere una copia personal del juego</div>
+            <p>Para ejecutar este port en tu consola necesitarás extraer los archivos de datos de tu propia copia original y legítima del juego.</p>
+            <p class="legal-disclaimer">⚖️ <strong>Aviso legal:</strong> Por motivos de derechos de autor y normativa vigente, en NXBench.Links no podemos alojar, facilitar ni enlazar copias comerciales, ROMs o archivos protegidos del juego original.</p>
+          </div>
+        `
+        : `
+          <div class="legal-notice legal-direct">
+            <div class="legal-title">✅ Port nativo instalable desde GitHub</div>
+            <p>Este proyecto puede descargarse e instalarse directamente desde su repositorio oficial de GitHub siguiendo las instrucciones del desarrollador.</p>
+            <p class="legal-disclaimer">⚖️ <strong>Aviso legal:</strong> Si alguna versión futura o paquete adicional requiere archivos del juego original, deberán aportarse de forma personal. Esta web no publica enlaces a juegos con derechos de autor.</p>
+          </div>
+        `;
+
+      document.getElementById('dTitle').textContent = p.name;
+      document.getElementById('dContent').innerHTML = `
+        ${p.image ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" class="modal-cover" onerror="this.style.display='none'">` : ''}
+        <div class="detail-row"><strong>Estado:</strong> ${escapeHtml(p.status)}</div>
+        <div class="detail-row"><strong>Origen:</strong> ${escapeHtml(p.platform)}</div>
+        <div class="detail-row"><strong>Autor:</strong> ${escapeHtml(p.author || 'No especificado')}</div>
+        <div class="detail-row"><strong>Versión / Rendimiento:</strong> ${escapeHtml(p.performance || 'No especificado')}</div>
+        <div class="detail-row"><strong>Requisitos / Ruta SD:</strong> <code>${escapeHtml(p.path || 'Consultar repositorio oficial')}</code></div>
+        <p style="margin-top:0.75rem; color:#cbd5e1; font-size:0.95rem;">${escapeHtml(p.description || 'Sin descripción.')}</p>
+        ${installNoticeHtml}
+      `;
+
+      const repoBtn = document.getElementById('dRepoBtn');
+      if (p.repo) {
+        repoBtn.href = p.repo;
+        repoBtn.style.display = 'inline-flex';
+      } else {
+        repoBtn.style.display = 'none';
+      }
+
+      openModal('detailModal');
+    }
+
+    document.getElementById('btnSuggest').addEventListener('click', () => {
+      document.getElementById('suggestForm').reset();
+      openModal('suggestModal');
+    });
+
+    document.getElementById('suggestForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sName').value.trim();
+      const status = document.getElementById('sStatus').value;
+      const platform = document.getElementById('sPlatform').value;
+      const repo = document.getElementById('sRepo').value.trim();
+      const image = document.getElementById('sImage').value.trim();
+      const desc = document.getElementById('sDesc').value.trim();
+
+      const title = encodeURIComponent(`[Sugerencia Port] ${name}`);
+      const body = encodeURIComponent(
+        `### Nuevo port sugerido para NXBench.Links\n\n` +
+        `- **Juego / Port:** ${name}\n` +
+        `- **Estado:** ${status}\n` +
+        `- **Origen:** ${platform}\n` +
+        `- **Enlace oficial:** ${repo}\n` +
+        (image ? `- **Carátula / Logo:** ${image}\n` : '') +
+        (desc ? `\n**Notas / Rendimiento:**\n${desc}\n` : '')
+      );
+
+      window.open(`https://github.com/${GITHUB_REPO}/issues/new?title=${title}&body=${body}`, '_blank', 'noopener');
+      closeModal('suggestModal');
+    });
+
+    ['searchInput', 'statusFilter', 'platformFilter', 'sortFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', render);
+      document.getElementById(id).addEventListener('change', render);
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    loadCatalogue();
+  </script>
+</body>
+</html>
