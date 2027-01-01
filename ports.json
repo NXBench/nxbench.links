@@ -24,6 +24,18 @@
     "description": "Xbox 360, 2013 · Static recompilation (ReXGlue, deko3d) · LoLrD (gtav-nx) · WIP, source-build only; v0.4.0, 30 Dec 2026, source-only release, no NRO shipped; the Xbox 360 TU27 version recompiled for Switch; additional ports JoaoDavi-201000 (lossantos-nx), WIP, Build it yourself, source and build guide only, no public build yet, and imnotsharingmyname (GTAVSWITCH360), WIP, Build it yourself, a gtav-nx derivative with a 720p temporal upscaler and power profiles, tested on a Switch Lite per its README, no releases yet; boots, prologue and first mission play through, and the v0.3.0 release notes report heavy moments well below 30 FPS (a long shootout averaged 21 FPS) with crashes remaining; you build the NRO from your own Xbox 360 discs + TU27, no prebuilt build. Second project: GTA5NX (Paralympics Productions, lead Mojso), native port, cancelled Oct 2026 after Take-Two contact, code never released, no legitimate download exists · source · pid p00555"
   },
   {
+    "name": "Grand Theft Auto: San Andreas",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/3240220/header.jpg",
+    "status": "Jugable",
+    "platform": "PS2, 2004, PC v1.0 used",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/NaGaa95/gtasa_nx",
+    "path": "",
+    "stars": 5000,
+    "description": "PS2, 2004, PC v1.0 used · Native port (sa_modern) · Holymagi (CarlNX) · v1.0.0, 31 Dec 2026, Playable, first stable release, native PC port (sa_modern), runs in-game on real hardware at 46-60 FPS stock clocks per its README; additional port: NaGaa95 (gtasa_nx), Aug 2026; v1.0.3 15 Aug 2026, v1.0.5 3 Nov 2026, Android-.so loader / compatibility wrapper, additional port · source · additional port thread · pid p00560"
+  },
+  {
     "name": "Grand Theft Auto IV",
     "image": "https://cdn.akamai.steamstatic.com/steam/apps/12210/header.jpg",
     "status": "Jugable",
@@ -70,18 +82,6 @@
     "path": "",
     "stars": 5000,
     "description": "Xbox 360, 2009 · Native port · kabba536 · WIP, source only, repo created 12 Dec 2026; no releases yet · source · pid p00559"
-  },
-  {
-    "name": "Grand Theft Auto: San Andreas",
-    "image": "https://cdn.akamai.steamstatic.com/steam/apps/3240220/header.jpg",
-    "status": "Beta",
-    "platform": "PS2, 2004, PC v1.0 used",
-    "author": "StarkillerVv / Comunidad",
-    "performance": "",
-    "repo": "https://github.com/NaGaa95/gtasa_nx",
-    "path": "",
-    "stars": 5000,
-    "description": "PS2, 2004, PC v1.0 used · Native port (sa_modern) · Holymagi (CarlNX) · v1.0.0-rc1, 30 Dec 2026, prerelease, native PC port (sa_modern), runs in-game on real hardware at 46–60 FPS stock clocks per its README, save and load still in testing; additional port: NaGaa95 (gtasa_nx), Aug 2026; v1.0.3 15 Aug 2026, v1.0.5 3 Nov 2026, Android-.so loader / compatibility wrapper, additional port · source · additional port thread · pid p00560"
   },
   {
     "name": "Grand Theft Auto: Vice City",
@@ -153,7 +153,7 @@
     "repo": "https://github.com/Spawnn-7/FIFA-16-nx",
     "path": "",
     "stars": 100,
-    "description": "Xbox 360, 2015 · Native port · Spawnn-7 (FIFA-16-nx) · v0.2.0-beta, 30 Dec 2026, Early, Installer; prerelease ships the Switch zip and a web installer builds the package from your own Xbox 360 USA copy plus Title Update 2, playable 11v11 Kick-Off per the notes · source"
+    "description": "Xbox 360, 2015 · Native port · Spawnn-7 (FIFA-16-nx) · v0.2.0-beta, 30 Dec 2026, Early, Installer; prerelease ships the Switch zip and a web installer builds the package from your own Xbox 360 USA copy plus Title Update 2, playable 11v11 Kick-Off per the notes · source · pid p01380"
   },
   {
     "name": "9Dragons",
@@ -480,6 +480,18 @@
     "description": "Wii, 2008 · Decompilation · cosmicbrownieabuser (suitcase-switch) · v0.1.2, 22 Dec 2026, Early, release ships per-region NRO builds; decomp about 98 percent complete, bugs expected; own .iso or .rvz plus keys.bin required · source · pid p00395"
   },
   {
+    "name": "Assassins Creed",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/3751950/header.jpg",
+    "status": "Jugable",
+    "platform": "Xbox 360, 2007",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/iqbalriz/ac1-nx",
+    "path": "",
+    "stars": 100,
+    "description": "Xbox 360, 2007 · Static recompilation · themperr0r (ac1-nx) · v0.1.2-alpha, 30 Dec 2026, Early, Build it yourself; prereleases ship no assets, 15 to 20 minutes of continuous hardware gameplay at 19.7 fps per the README; additional port: iqbalriz (ac1-nx) v1.0.0, 31 Dec 2026, Playable, Installer, additional port · source · pid p01392"
+  },
+  {
     "name": "Barnyard",
     "image": "https://cdn.akamai.steamstatic.com/steam/apps/2837730/header.jpg",
     "status": "Jugable",
@@ -501,7 +513,7 @@
     "repo": "https://github.com/Wivi2013/midway-nx",
     "path": "",
     "stars": 100,
-    "description": "Xbox 360, 2007 · Static recompilation · Wivi2013 (midway-nx) · v1.0.1, 30 Dec 2026, Playable; release ships midway-payload.zip, own Xbox 360 copy required, runs without overclocking per the README · source"
+    "description": "Xbox 360, 2007 · Static recompilation · Wivi2013 (midway-nx) · v1.0.1, 30 Dec 2026, Playable; release ships midway-payload.zip, own Xbox 360 copy required, runs without overclocking per the README · source · pid p01391"
   },
   {
     "name": "Beach Head 2002",
@@ -669,7 +681,7 @@
     "repo": "https://github.com/jetstrike94/clos2-nx",
     "path": "",
     "stars": 100,
-    "description": "Xbox 360, 2014 · Static recompilation (ReXGlue, Renut, deko3d) · jetstrike94 (clos2-nx) · v1.01, 27 Dec 2026, Released, Installer; the web installer builds the package from your own Xbox 360 disc; handheld at stock clocks averages 29.9 fps at the 30 fps cap in the opening fights · source · pid p00299"
+    "description": "Xbox 360, 2014 · Static recompilation (ReXGlue, Renut, deko3d) · jetstrike94 (clos2-nx) · v1.1, 27 Dec 2026, Released, Installer; the web installer builds the package from your own Xbox 360 disc; handheld at stock clocks averages 29.9 fps at the 30 fps cap in the opening fights · source · pid p00299"
   },
   {
     "name": "Castlevania ReVamped",
@@ -945,7 +957,7 @@
     "repo": "https://gitlab.com/alexyt2021es/DBZBL-NX",
     "path": "",
     "stars": 100,
-    "description": "Xbox 360, 2008 · Native port (deko3d) · alexyt2021es (DBZBL-NX, GitLab) · v1.0, 21 Dec 2026, Playable, GitLab release ships DBZBL-NX-1.0.zip and dbzbl-nx.nro; fights at 60 FPS per its release notes, story mode and docked play not thoroughly tested; a web preparer builds the game data from your own USA ISO · source · pid p00091"
+    "description": "Xbox 360, 2008 · Native port (deko3d) · alexyt2021es (DBZBL-NX, GitLab) · 1.0.1, 21 Dec 2026, Playable, GitLab release ships DBZBL-NX-1.0.zip and dbzbl-nx.nro; fights at 60 FPS per its release notes, story mode and docked play not thoroughly tested; a web preparer builds the game data from your own USA ISO · source · pid p00091"
   },
   {
     "name": "Dragon Ball Z: Budokai 3 HD",
@@ -1005,7 +1017,19 @@
     "repo": "https://github.com/rsn8887/Enigma",
     "path": "",
     "stars": 100,
-    "description": "PC · Classic-era port · rsn8887 (Enigma) · Released, classic-era Switch port listed on GameBrew · source · pid p00914"
+    "description": "PC · Classic-era port · rsn8887 (Enigma) · v1.16, 23 May 2021, Released; release ships enigma_1.16_switch.zip · source · pid p00914"
+  },
+  {
+    "name": "Environmental Station Alpha",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/350070/header.jpg",
+    "status": "Jugable",
+    "platform": "PC, 2015",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/760194962/EnvironmentalStationAlpha-NX",
+    "path": "",
+    "stars": 100,
+    "description": "PC, 2015 · Source port · 760194962 (EnvironmentalStationAlpha-NX) · 1.C3, 31 Dec 2026, Playable; release ships esa-nx.nro, own Steam copy required · source · pid p01414"
   },
   {
     "name": "Euphoria HD",
@@ -1041,7 +1065,19 @@
     "repo": "https://github.com/Bonanno1234/DBME2007-NX",
     "path": "",
     "stars": 100,
-    "description": "PC, 2007 · Static recompilation · Bonanno1234 (DBME2007-NX) · v1.5.2c, 30 Dec 2026, Playable; release ships the Switch release zip with the native executable and runtime, own game files required; native ARM64 at 60 fps per the README · source · pid p00093"
+    "description": "PC, 2007 · Static recompilation · Bonanno1234 (DBME2007-NX) · v1.5.6, 31 Dec 2026, Playable; release ships the Switch release zip with the native executable and runtime, own game files required; native ARM64 at 60 fps per the README · source · pid p00093"
+  },
+  {
+    "name": "Dragon Ball Z M.U.G.E.N Edition 2008",
+    "image": "",
+    "status": "Jugable",
+    "platform": "PC, 2008",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/Bonanno1234/DBME2008-NX",
+    "path": "",
+    "stars": 100,
+    "description": "PC, 2008 · Static recompilation · Bonanno1234 (DBME2008-NX) · v1.4.6, 31 Dec 2026, Playable; release ships DBME2008-NX_v1.4.6_Switch_Release.zip, own game data required · source · pid p01398"
   },
   {
     "name": "Fable Anniversary",
@@ -1236,6 +1272,18 @@
     "description": "Android · Android loader · NaGaa95 (ff4tay_nx) · Released, Nov 2026, part of the Nov 2026 RPG / Square Enix wave · source · pid p00736"
   },
   {
+    "name": "Fire Emblem: Path of Radiance",
+    "image": "",
+    "status": "Jugable",
+    "platform": "GameCube, 2005",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/seaman-271/PathofRadiance-NX",
+    "path": "",
+    "stars": 100,
+    "description": "GameCube, 2005 · Recompilation · seaman-271 (PathofRadiance-NX) · v1.4.0, 26 Dec 2026, Released; the release ships a prebuilt fepor-nx.nro; repo renamed from fepor-nx on 26 Dec 2026 · source · pid p00411"
+  },
+  {
     "name": "Final Fantasy VI Advance",
     "image": "",
     "status": "Jugable",
@@ -1258,18 +1306,6 @@
     "path": "",
     "stars": 100,
     "description": "Android, 2013 · Android loader · aks796 (flappy_bird_nx) · v1.0.0, 29 Aug 2026; own Android game required; additional port Sarkilex (Flappy-Bird-Nintendo-Switch-port) v1.0, 6 Jun 2026, Playable, Lua port under LOVE Potion · source · pid p00922"
-  },
-  {
-    "name": "Flappy Birds Family",
-    "image": "",
-    "status": "Jugable",
-    "platform": "Android, 2014",
-    "author": "StarkillerVv / Comunidad",
-    "performance": "",
-    "repo": "https://github.com/aks796/flappybirdsfamily_nx",
-    "path": "",
-    "stars": 100,
-    "description": "Android, 2014 · Android loader · aks796 (flappybirdsfamily_nx) · v1.0.2, 1 Oct 2026; own Android game required, Playable, Lua port under LOVE Potion · source · pid p00925"
   },
   {
     "name": "Flare RPG",
@@ -1317,7 +1353,7 @@
     "repo": "https://github.com/ChanseyIsTheBest/fruitninjaclassic_nx",
     "path": "",
     "stars": 100,
-    "description": "Android · Android loader · ChanseyIsTheBest (fruitninjaclassic_nx) · Released · source · pid p01203"
+    "description": "Android · Android loader · ChanseyIsTheBest (fruitninjaclassic_nx) · 1.0.2, 19 Aug 2026, Released; release ships fruitninja_nx.nro · source · pid p01203"
   },
   {
     "name": "FTL: Faster Than Light",
@@ -1326,10 +1362,10 @@
     "platform": "PC, 2012",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://allrecomps.com/switch-ports/",
+    "repo": "https://github.com/Thaolia/FasterThanLight-nx",
     "path": "",
     "stars": 100,
-    "description": "PC, 2012 · iPad ARM64 host port [AR]; additional port: engine port (Project Wormhole open-source engine, Kotlin-to-C++ via Clearwing VM), Thaolia (FasterThanLight-nx) · Additional port v1.0, 1 Dec 2026, released, playable per the author; needs the ftl.dat from your own copy of the latest FTL version · catalogue · additional port · pid p00930"
+    "description": "PC, 2012 · Engine port (Project Wormhole open-source engine, Kotlin-to-C++ via Clearwing VM), Thaolia (FasterThanLight-nx); additional port: iPad ARM64 host port [AR], eortas (FTL_switch) · Main port v1.0, 1 Dec 2026, released, playable per the author; needs the ftl.dat from your own copy of the latest FTL version; additional port eortas (FTL_switch), WIP, no releases · source · additional port · pid p00930"
   },
   {
     "name": "Futurama",
@@ -1353,7 +1389,7 @@
     "repo": "https://github.com/lucarchives/Gambonanza-NX",
     "path": "",
     "stars": 100,
-    "description": "Android, 2025 · Android loader · lucarchives (Gambonanza-NX) · v1.1.6, 13 Dec 2026; fully playable at 60 fps per README; own APK required · source · pid p00932"
+    "description": "Android, 2025 · Android loader · lucarchives (Gambonanza-NX) · v1.2.0, 29 Dec 2026; fully playable at 60 fps per README; own APK required · source · pid p00932"
   },
   {
     "name": "Girls Are Weird",
@@ -1362,10 +1398,10 @@
     "platform": "PC",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://www.gamebrew.org/index.php?title=List_of_Switch_homebrew_games",
+    "repo": "https://www.gamebrew.org/wiki/GirlsAreWeirdNX_Switch",
     "path": "",
     "stars": 100,
-    "description": "PC · Ren'Py port · faithvoid · v1.0.0, 18 May 2020, Playable, download on GameBrew · catalogue · pid p00935"
+    "description": "PC · Ren'Py port · faithvoid · v1.0.0, 18 May 2020, Playable, download on GameBrew · source · pid p00935"
   },
   {
     "name": "Geometry Dash",
@@ -1377,7 +1413,7 @@
     "repo": "https://github.com/NaGaa95/gdash_nx",
     "path": "",
     "stars": 100,
-    "description": "Android · Android loader · NaGaa95 (gdash_nx) · Released. Additional port: MinecraftMyGamr (GDLoader-NX-Public), v0.6.9, 13 Dec 2026, Early · source · pid p00933"
+    "description": "Android · Android loader · NaGaa95 (gdash_nx) · 1.0.4, 3 Nov 2026, Released; release ships gdash_nx.nro. Additional port: MinecraftMyGamr (GDLoader-NX-Public), v0.6.9, 13 Dec 2026, Early · source · pid p00933"
   },
   {
     "name": "Geometry Wars: Retro Evolved 2",
@@ -1569,7 +1605,7 @@
     "repo": "https://github.com/BanhMi93P/hyper-front-nx",
     "path": "",
     "stars": 100,
-    "description": "Android, 2022 · Android loader (deko3d) · BanhMi93P (hyper-front-nx) · v1.0, 30 Dec 2026, Playable; release ships Hyper-Front-nx.nro, playable end to end on real hardware per the README, own Android copy required · source"
+    "description": "Android, 2022 · Android loader (deko3d) · BanhMi93P (hyper-front-nx) · v1.0, 30 Dec 2026, Playable; release ships Hyper-Front-nx.nro, playable end to end on real hardware per the README, own Android copy required · source · pid p01397"
   },
   {
     "name": "Hydronaut",
@@ -1785,7 +1821,19 @@
     "repo": "https://github.com/ArnoldDeRuiter/Four-Swords-Adventures-Reunited",
     "path": "",
     "stars": 100,
-    "description": "GameCube, 2004 · Decompilation · ArnoldDeRuiter (Four-Swords-Adventures-Reunited) · port-v4.0.0, 30 Dec 2026, Playable, Build it yourself; game built by the project script from your own US disc, tested only in Ryujinx so far per the project · source"
+    "description": "GameCube, 2004 · Decompilation · ArnoldDeRuiter (Four-Swords-Adventures-Reunited) · port-v4.0.0, 30 Dec 2026, Playable, Build it yourself; game built by the project script from your own US disc, tested only in Ryujinx so far per the project · source · pid p01387"
+  },
+  {
+    "name": "Left 4 Dead 2",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/550/header.jpg",
+    "status": "Jugable",
+    "platform": "PC, 2009",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://gitlab.com/alexyt2021es/l4d2-nx",
+    "path": "",
+    "stars": 100,
+    "description": "PC, 2009 · PC port · alexyt2021es (l4d2-nx) · v1.1.16, 31 Dec 2026, Playable, Installer; GitLab releases ship the .nro update zip and the Windows installer, own Steam copy required · source · pid p01417"
   },
   {
     "name": "Lost Planet 2",
@@ -2062,6 +2110,18 @@
     "path": "",
     "stars": 100,
     "description": "Xbox, 2005 · Static recompilation (xboxrecomp) · sBananz (nbastreet3) · v1.0.0, 3 Dec 2026, release ships STREETV3NX.nro; playable per its README (60 fps NTSC target, widescreen, Switch controls); web installer builds the package from your own NTSC Xbox copy · source · pid p00247"
+  },
+  {
+    "name": "NCAA Football 14",
+    "image": "",
+    "status": "Jugable",
+    "platform": "Xbox 360, 2013",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/digdat0/nxcaa2014",
+    "path": "",
+    "stars": 100,
+    "description": "Xbox 360, 2013 · Static recompilation (ReXGlue) · digdat0 (nxcaa2014) · v1.0.0, 30 Dec 2026, Playable; ships a prebuilt NRO, 50 to 60 FPS at 97 percent gameplay speed on retail hardware per its README; additional port: 16bryxn (ncaa14-nx) v0.1.0, 12 Dec 2026, Early · source · additional port · pid p01381"
   },
   {
     "name": "Need for Speed: High Stakes",
@@ -2409,7 +2469,7 @@
     "repo": "https://github.com/MysteriousAeon/rayman3-hd-recompiled",
     "path": "",
     "stars": 100,
-    "description": "Xbox 360, 2012 · Static recompilation · MysteriousAeon (rayman3-hd-recompiled) · v2.0.0, 30 Dec 2026, Playable, Installer; release ships a Switch relink kit and setup package that build the game from your own copy · source"
+    "description": "Xbox 360, 2012 · Static recompilation · MysteriousAeon (rayman3-hd-recompiled) · v2.0.0, 30 Dec 2026, Playable, Installer; release ships a Switch relink kit and setup package that build the game from your own copy · source · pid p01393"
   },
   {
     "name": "Resurgent",
@@ -2601,7 +2661,7 @@
     "repo": "https://github.com/boraeskicioglu/sonic-free-riders-nx",
     "path": "",
     "stars": 100,
-    "description": "Xbox 360, 2010 · Static recompilation · boraeskicioglu (sonic-free-riders-nx) · v1.0.0, 30 Dec 2026, Playable; release ships SonicFreeRidersNX-v1.0.0-switch.zip, own Xbox 360 copy required · source"
+    "description": "Xbox 360, 2010 · Static recompilation · boraeskicioglu (sonic-free-riders-nx) · v1.0.0, 30 Dec 2026, Playable; release ships SonicFreeRidersNX-v1.0.0-switch.zip, own Xbox 360 copy required · source · pid p01389"
   },
   {
     "name": "Sonic Unleashed",
@@ -2757,7 +2817,7 @@
     "repo": "https://github.com/digdat0/RogueLeaderNX",
     "path": "",
     "stars": 100,
-    "description": "GameCube, 2001 · Static recompilation (Red Two) · digdat0 (RogueLeaderNX) · v1.0.3, 26 Dec 2026, Playable, release ships RogueLeader-NX.nro; all levels at mostly 60 FPS at 720p per the release notes; own GSWE64 ISO/RVZ (USA rev 0) required; repo deleted in December and restored, v1.0.0 is its first release back · source · pid p00186"
+    "description": "GameCube, 2001 · Static recompilation (Red Two) · digdat0 (RogueLeaderNX) · v1.0.5, 26 Dec 2026, Playable, release ships RogueLeader-NX.nro; all levels at mostly 60 FPS at 720p per the release notes; own GSWE64 ISO/RVZ (USA rev 0) required; repo deleted in December and restored, v1.0.0 is its first release back · source · pid p00186"
   },
   {
     "name": "StarCraft: Ghost",
@@ -2784,6 +2844,18 @@
     "description": "PC, 2016 · Native port (mono-nx) · zxkzxx (SVPC-NX) · v1.1.0, 24 Dec 2026, full release, Playable; release ships SVPC-NX-1.1.0.zip with a launcher that patches the game on the device; own PC copy required, SMAPI mod support; additional port: BlackDes1 (SAMPI-NX / SMAPI-NX), v1.1, 28 Dec 2026, Released, additional port · source · pid p01037"
   },
   {
+    "name": "Steins",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/412830/header.jpg",
+    "status": "Jugable",
+    "platform": "PC, 2009",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/dofumo/steins-gate-nx",
+    "path": "",
+    "stars": 100,
+    "description": "PC, 2009 · Source port · dofumo (steins-gate-nx) · v1.6.1, 31 Dec 2026, Playable; release ships sg-pc-switch.zip with the NRO and an NSP, own Steam files required · source · pid p01410"
+  },
+  {
     "name": "Summer Carnival 92: Recca",
     "image": "",
     "status": "Jugable",
@@ -2793,7 +2865,7 @@
     "repo": "https://github.com/sodasoba1/ReccaNX",
     "path": "",
     "stars": 100,
-    "description": "NES, 1992 · Static recompilation (NESRecomp) · sodasoba1 (ReccaNX) · v1.1, 23 Dec 2026, Playable, Build it yourself; kit builds recca.nro from your own Japanese ROM, README photos of the game running on a Switch; additional port Summer-Carnival-92-Recca-Recomp, WIP source-build only · source · pid p01336"
+    "description": "NES, 1992 · Static recompilation (NESRecomp) · sodasoba1 (ReccaNX) · v1.2, 23 Dec 2026, Playable, Build it yourself; kit builds recca.nro from your own Japanese ROM, README photos of the game running on a Switch; additional port Summer-Carnival-92-Recca-Recomp, WIP source-build only · source · pid p01336"
   },
   {
     "name": "Sunset Riders",
@@ -2940,6 +3012,18 @@
     "description": "PC (DOS), 1996 · Source port (libnx) · sergiou87 (triplane-turmoil) · v1.0.11, 16 Oct 2024, Playable; release ships triplane-turmoil-switch-1.0.11.zip; whole game playable per README, roster text input not functional · source · pid p01061"
   },
   {
+    "name": "Tony Hawks Pro Skater 4",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/2545710/header.jpg",
+    "status": "Jugable",
+    "platform": "Xbox, 2002",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/Horraizer/th4_switch",
+    "path": "",
+    "stars": 100,
+    "description": "Xbox, 2002 · Static recompilation · Horraizer (th4_switch) · v0.17, 31 Dec 2026, WIP, Build it yourself; releases contain no NRO, built locally from your own Xbox copy; the developer reports the game running on real hardware with career goals working at about 60 fps with a CPU overclock · source · pid p01378"
+  },
+  {
     "name": "Tony Hawks Underground",
     "image": "",
     "status": "Jugable",
@@ -2949,7 +3033,7 @@
     "repo": "https://github.com/seaman-271/THUG-NX",
     "path": "",
     "stars": 100,
-    "description": "GameCube, 2003 · Static recompilation · seaman-271 (THUG-NX) · v1.0.0, 29 Dec 2026, Playable; release ships thug-nx.nro, your own US GameCube ISO or RVZ beside it; menus, free skate, saving, 2 players and Create-a-Park run per the README · source · pid p00054"
+    "description": "GameCube, 2003 · Static recompilation · seaman-271 (THUG-NX) · v1.0.0, 29 Dec 2026, Playable; release ships thug-nx.nro, your own US GameCube ISO or RVZ beside it; menus, free skate, saving, 2 players and Create-a-Park run per the README · source · pid p00054 ; additional port: erpkar2k (thug1nx) v1.0, 31 Dec 2026, Playable, Build it yourself, additional port · pid p01412"
   },
   {
     "name": "Transformers: Dark of the Moon",
@@ -3129,7 +3213,7 @@
     "repo": "https://github.com/BanhMi93P/watchdogs-nx",
     "path": "",
     "stars": 100,
-    "description": "Xbox 360, 2014 · Static recompilation (ReXGlue) · BanhMi93P (watchdogs-nx); additional ports itsv1eds (watchdogs-nx) and VibePorter (Blume) · v1.0.1, 15 Dec 2026, full release (watchdogs-nx-v1.0.1.zip); itsv1eds port v1.0.0, 29 Dec 2026, Playable, its first release ships watchdogs.nro and a Switch package zip; heavy 3D gameplay about 5 to 11 FPS in earlier source-build reports; Blume boots and reaches gameplay at 13 to 15 FPS, no console saves yet; own Xbox 360 game files required · source · pid p00820"
+    "description": "Xbox 360, 2014 · Static recompilation (ReXGlue) · BanhMi93P (watchdogs-nx); additional ports itsv1eds (watchdogs-nx), VibePorter (Blume) and makaka393 (watchdogs-nx) · v1.0.1, 15 Dec 2026, full release (watchdogs-nx-v1.0.1.zip); itsv1eds port v1.0.0, 29 Dec 2026, Playable, its first release ships watchdogs.nro and a Switch package zip; heavy 3D gameplay about 5 to 11 FPS in earlier source-build reports; Blume boots and reaches gameplay at 13 to 15 FPS, no console saves yet; own Xbox 360 game files required; makaka393 port v1.2.0, 30 Dec 2026, Playable, Build it yourself · source · additional port · pid p00820"
   },
   {
     "name": "Watch Dogs 2",
@@ -3141,7 +3225,7 @@
     "repo": "https://github.com/VadimVF2312/watch-dogs-2-nx",
     "path": "",
     "stars": 100,
-    "description": "PlayStation 4, 2016 · Static recompilation · VadimVF2312 (watch-dogs-2-nx) · No releases yet, 30 Dec 2026, WIP; research prototype, not playable, the 3D world renders black per the author · source"
+    "description": "PlayStation 4, 2016 · Static recompilation · VadimVF2312 (watch-dogs-2-nx) · No releases yet, 30 Dec 2026, WIP; research prototype, not playable, the 3D world renders black per the author · source · pid p01395"
   },
   {
     "name": "Webfishing Demo",
@@ -3162,10 +3246,10 @@
     "platform": "Wii, 2006",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/youlaX/sports-collection-nx",
+    "repo": "https://github.com/ArcaneTech55/MotionIsland-NX",
     "path": "",
     "stars": 100,
-    "description": "Wii, 2006 · Static recompilation · youlaX (sports-collection-nx) · v1.5.0, 26 Dec 2026, Playable, Installer; first release ships wiisports-launcher.nro, web installer builds wiisports.nro from your own SP2E01 disc · source · pid p00519"
+    "description": "Wii, 2006 · Static recompilation · youlaX (sports-collection-nx) · v1.5.0, 26 Dec 2026, Playable, Installer; first release ships wiisports-launcher.nro, web installer builds wiisports.nro from your own SP2E01 disc; additional port: ArcaneTech55 (MotionIsland-NX) v3.0.1, 30 Dec 2026, Playable, Build it yourself, covers both Wii Sports and Wii Sports Resort, additional port · source · pid p00519"
   },
   {
     "name": "Wii Sports Resort",
@@ -3174,10 +3258,10 @@
     "platform": "Wii, 2009",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/youlaX/sports-collection-nx",
+    "repo": "https://github.com/ArcaneTech55/MotionIsland-NX",
     "path": "",
     "stars": 100,
-    "description": "Wii, 2009 · Static recompilation · youlaX (sports-collection-nx) · v1.5.0, 26 Dec 2026, Playable, Installer; first release ships wiisports-launcher.nro, web installer builds wiisportsresort.nro from your own SP2E01 disc · source · pid p00520"
+    "description": "Wii, 2009 · Static recompilation · youlaX (sports-collection-nx) · v1.5.0, 26 Dec 2026, Playable, Installer; first release ships wiisports-launcher.nro, web installer builds wiisportsresort.nro from your own SP2E01 disc; additional port: ArcaneTech55 (MotionIsland-NX) v3.0.1, 30 Dec 2026, Playable, Build it yourself, covers both games, additional port · source · pid p00520"
   },
   {
     "name": "Wolfenstein RPG",
@@ -3790,18 +3874,6 @@
     "path": "",
     "stars": 0,
     "description": "Android, 2013 · Native port (recompilation) · Kevin-J2006 (AirborneNX) · v1.1.0, 5 Oct 2026, full release ships AirborneNX.nro; own game files required · source · pid p01123"
-  },
-  {
-    "name": "Assassins Creed",
-    "image": "https://cdn.akamai.steamstatic.com/steam/apps/3751950/header.jpg",
-    "status": "Beta",
-    "platform": "Xbox 360, 2007",
-    "author": "StarkillerVv / Comunidad",
-    "performance": "",
-    "repo": "https://github.com/themperr0r/ac1-nx",
-    "path": "",
-    "stars": 0,
-    "description": "Xbox 360, 2007 · Static recompilation · themperr0r (ac1-nx) · v0.1.2-alpha, 30 Dec 2026, Early, Build it yourself; prereleases ship no assets, 15 to 20 minutes of continuous hardware gameplay at 19.7 fps per the README · source"
   },
   {
     "name": "Atomic Bomberman",
@@ -5109,7 +5181,7 @@
     "repo": "https://github.com/dxmxlxtxxn/damnationx-nx",
     "path": "",
     "stars": 0,
-    "description": "PC, 1996 · DevilutionX (diasurgical), from Devilution reverse-engineering · diasurgical; first Switch build lantus devilution-nx 2019 · DevilutionX v1.5.5, 30 Oct 2025 (Switch build in HB App Store v1.5.4 Mar 2025); additional port: DamnationX NX by dxmxlxtxxn, v0.1.0, 8 Dec 2026, DevilutionX fork with companions + Survivors Mode, release ships damnationx-nx-0.1.0.nro, additional port · catalogue · pid p01178"
+    "description": "PC, 1996 · DevilutionX (diasurgical), from Devilution reverse-engineering · diasurgical; first Switch build lantus devilution-nx 2019 · DevilutionX v1.5.6, 31 Dec 2026; additional port: DamnationX NX by dxmxlxtxxn, v0.1.0, 8 Dec 2026, DevilutionX fork with companions + Survivors Mode, release ships damnationx-nx-0.1.0.nro, additional port · catalogue · pid p01178"
   },
   {
     "name": "Diablo: Hellfire",
@@ -5121,7 +5193,7 @@
     "repo": "https://github.com/dxmxlxtxxn/damnationx-nx",
     "path": "",
     "stars": 0,
-    "description": "PC, 1996 · DevilutionX (diasurgical), from Devilution reverse-engineering · diasurgical; first Switch build lantus devilution-nx 2019 · DevilutionX v1.5.5, 30 Oct 2025 (Switch build in HB App Store v1.5.4 Mar 2025); additional port: DamnationX NX by dxmxlxtxxn, v0.1.0, 8 Dec 2026 (Hellfire in testing), additional port · catalogue · pid p01182"
+    "description": "PC, 1996 · DevilutionX (diasurgical), from Devilution reverse-engineering · diasurgical; first Switch build lantus devilution-nx 2019 · DevilutionX v1.5.6, 31 Dec 2026; additional port: DamnationX NX by dxmxlxtxxn, v0.1.0, 8 Dec 2026 (Hellfire in testing), additional port · catalogue · pid p01182"
   },
   {
     "name": "The Dishwasher: Vampire Smile",
@@ -5337,7 +5409,7 @@
     "repo": "https://github.com/Chazq2023/DAO2-NX",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2011 · Static recompilation · Chazq2023 (DAO2-NX) · v0.1.0, 29 Dec 2026, Early, Build it yourself; release ships a forwarder NSP only, the NRO is built from your own Xbox 360 copy and title update · source"
+    "description": "Xbox 360, 2011 · Static recompilation · Chazq2023 (DAO2-NX) · v0.1.0, 29 Dec 2026, Early, Build it yourself; release ships a forwarder NSP only, the NRO is built from your own Xbox 360 copy and title update · source · pid p01379"
   },
   {
     "name": "Dragon Ball Z: Budokai Tenkaichi 4",
@@ -5349,7 +5421,7 @@
     "repo": "https://gitlab.com/alexyt2021es/Tenkaichi4-NX",
     "path": "",
     "stars": 0,
-    "description": "PS2 · Port (Tenkaichi4-NX) · alexyt2021es · B14 Rev2, own compatible game required; no game data included · source · pid p00090"
+    "description": "PS2 · Port (Tenkaichi4-NX) · alexyt2021es · 1.3, 30 Nov 2026, own compatible game required; no game data included · source · pid p00090"
   },
   {
     "name": "Dragons Crown Pro",
@@ -5445,7 +5517,7 @@
     "repo": "https://github.com/xflipperkast/earntodie_nx",
     "path": "",
     "stars": 0,
-    "description": "Android/Flash, 2012 · Switch port · xflipperkast (earntodie_nx) · Unversioned release, 11 Nov 2026, Early, ships earntodie_nx.nro. First game; Earn to Die 2 was already listed · source · pid p00910"
+    "description": "Android/Flash, 2012 · Switch port · xflipperkast (earntodie_nx) · v1.0.3, 11 Nov 2026, Early, ships earntodie_nx.nro. First game; Earn to Die 2 was already listed · source · pid p00910"
   },
   {
     "name": "Earn to Die 2",
@@ -5517,7 +5589,7 @@
     "repo": "https://github.com/nxoblivion/NXOblivion",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2006 · Static recompilation (ReXGlue / XenonRecomp, deko3d) · nxoblivion (NXOblivion); additional port Jorgespfear (NoXblivion) · NXOblivion v0.1.23, 20 Nov 2026, installer builds the port from your own original single-disc Xbox 360 copy; additional port: NoXblivion v1.4.1, 26 Dec 2026, source-build/installer only, works with disc 1 of the 2-disc edition, up to 60 fps; additional port: viblivion (new-coke) v0.0.6, 23 Dec 2026, release ships viblivion-v0.0.6-switch.zip; own copy required · source · additional port · pid p00130"
+    "description": "Xbox 360, 2006 · Static recompilation (ReXGlue / XenonRecomp, deko3d) · nxoblivion (NXOblivion); additional port Jorgespfear (NoXblivion) · NXOblivion v0.1.23, 20 Nov 2026, installer builds the port from your own original single-disc Xbox 360 copy; additional port: NoXblivion v1.5.1, 26 Dec 2026, source-build/installer only, works with disc 1 of the 2-disc edition, up to 60 fps; additional port: viblivion (new-coke) v0.0.6, 23 Dec 2026, release ships viblivion-v0.0.6-switch.zip; own copy required · source · additional port · pid p00130"
   },
   {
     "name": "Eldritch",
@@ -5530,6 +5602,18 @@
     "path": "",
     "stars": 0,
     "description": "PC, 2013 · Eldritch Reanimated, usineur/rohit-n · usineur · 2019–2020; the rohit-n line is a distinct port: Eldritch Reanimated by rohit-n, v0.0.1, 29 Mar 2020 (GameBrew lists it separately from the usineur port) · catalogue · pid p00912"
+  },
+  {
+    "name": "Euryales Gambit",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/1674180/header.jpg",
+    "status": "WIP",
+    "platform": "PC, 2021",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/dxmxlxtxxn/euryales-gambit-switch",
+    "path": "",
+    "stars": 0,
+    "description": "PC, 2021 · Source port (Ren'Py) · dxmxlxtxxn (euryales-gambit-switch) · No releases yet, 31 Dec 2026, WIP, Build it yourself; build script builds the NRO from your own Steam copy, adults only · source · pid p01408"
   },
   {
     "name": "Enslaved: Odyssey to the West",
@@ -5625,7 +5709,7 @@
     "repo": "https://github.com/ip-xc/fable-nx",
     "path": "",
     "stars": 0,
-    "description": "Xbox, 2005 · Static recompilation · ip-xc (fable-nx) · v0.4.1, 29 Dec 2026, Early, Build it yourself; first GitHub release v0.1 (26 Dec 2026) ships no assets, so the recompiled code is generated on your own PC from your own XBE; boot, menus, saves and Oakvale work at a steady 30 fps on a real Switch · source · pid p00354"
+    "description": "Xbox, 2005 · Static recompilation · ip-xc (fable-nx) · v0.4.2, 30 Dec 2026, Early, Build it yourself; first GitHub release v0.1 (26 Dec 2026) ships no assets, so the recompiled code is generated on your own PC from your own XBE; boot, menus, saves and Oakvale work at a steady 30 fps on a real Switch · source · pid p00354"
   },
   {
     "name": "Fable II",
@@ -5649,7 +5733,7 @@
     "repo": "https://www.gamebrew.org/index.php?title=List_of_Switch_homebrew_games",
     "path": "",
     "stars": 0,
-    "description": "Amiga/PC, 1991–95 · Engine reimplementation (f2b), mainly usineur/Cpasjuste · usineur et al. · 2018–2021 · catalogue · pid p00223"
+    "description": "Amiga/PC, 1991–95 · Engine reimplementation (f2b), mainly usineur/Cpasjuste · usineur et al. · v0.3.1, 7 May 2021 · catalogue · pid p00223"
   },
   {
     "name": "Fallout",
@@ -5661,7 +5745,7 @@
     "repo": "https://www.gamebrew.org/index.php?title=List_of_Switch_homebrew_games",
     "path": "",
     "stars": 0,
-    "description": "PC, 1997 · Fallout CE (Community Edition), ryandeering · ryandeering · v1.0.0/v1.1.0, 12 Dec 2024 / 21 May 2026 · catalogue · pid p01195"
+    "description": "PC, 1997 · Fallout CE (Community Edition), ryandeering · ryandeering · v1.0.0/v1.1.0, 24 Dec 2024 / 21 May 2026 · catalogue · pid p01195"
   },
   {
     "name": "Fallout 2",
@@ -5805,19 +5889,7 @@
     "repo": "https://github.com/recomp-nx/fnxf_xiii-2",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2011 · Static recompilation (ReXGlue) · recomp-nx (fnxf_xiii-2); additional port BlackDes1 (FFXIII-2-NX) · v1.0.2, 19 Dec 2026, release ships fnxf_xiii-2.zip; prologue near-locked 30 FPS at stock handheld clocks per its README, overclocking recommended by the author; own Xbox 360 copy + title update required; additional port: BlackDes1 v1.1, 17 Nov 2026, source-build only (its releases are source zips, no Switch build) · source · additional port · pid p00741"
-  },
-  {
-    "name": "Fire Emblem: Path of Radiance",
-    "image": "",
-    "status": "Beta",
-    "platform": "GameCube, 2005",
-    "author": "StarkillerVv / Comunidad",
-    "performance": "",
-    "repo": "https://github.com/seaman-271/PathofRadiance-NX",
-    "path": "",
-    "stars": 0,
-    "description": "GameCube, 2005 · Recompilation · seaman-271 (PathofRadiance-NX) · v1.4.0, 26 Dec 2026, Early, Build it yourself; no assets by design, build from your own USA copy; repo renamed from fepor-nx on 26 Dec 2026 · source · pid p00411"
+    "description": "Xbox 360, 2011 · Static recompilation (ReXGlue) · recomp-nx (fnxf_xiii-2); additional port BlackDes1 (FFXIII-2-NX) · v1.0.2, 19 Dec 2026, release ships fnxf_xiii-2.zip; prologue near-locked 30 FPS at stock handheld clocks per its README, overclocking recommended by the author; own Xbox 360 copy + title update required; additional port: BlackDes1 v1.2, 30 Dec 2026, source-build only (its releases carry no assets, no Switch build) · source · additional port · pid p00741"
   },
   {
     "name": "Final Fantasy VII",
@@ -5829,7 +5901,7 @@
     "repo": "https://github.com/zakthompson/ff7-recomp-nx",
     "path": "",
     "stars": 0,
-    "description": "PC (Steam), 2013 · Static recompilation (FFNx) · zakthompson (ff7-recomp-nx) · nx-v0.3.0, 30 Dec 2026, Early, Installer; Switch 1 kit in the release, a PC builder turns your own Steam copy into the console app; up to 60 fps on Switch 1 per the README; unofficial recompilation of the PC version, not the official Switch release · source · pid p00738"
+    "description": "PC (Steam), 2013 · Static recompilation (FFNx) · zakthompson (ff7-recomp-nx) · nx-v0.3.1, 30 Dec 2026, Early, Installer; Switch 1 kit in the release, a PC builder turns your own Steam copy into the console app; up to 60 fps on Switch 1 per the README; unofficial recompilation of the PC version, not the official Switch release · source · pid p00738"
   },
   {
     "name": "Five Nights at Freddys",
@@ -5892,6 +5964,18 @@
     "description": "PC (fan game) · Static recompilation (Rust, deko3d) · Bizzerowasnotavailable (fnia-nx) · WIP, source only, no releases yet; no game files included · source · pid p00921"
   },
   {
+    "name": "Flappy Birds Family",
+    "image": "",
+    "status": "WIP",
+    "platform": "Android, 2014",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/aks796/flappybirdsfamily_nx",
+    "path": "",
+    "stars": 0,
+    "description": "Android, 2014 · Android loader · aks796 (flappybirdsfamily_nx) · v1.0.2, 1 Oct 2026; own Android game required · source · pid p00925"
+  },
+  {
     "name": "FlatOut 2",
     "image": "https://cdn.akamai.steamstatic.com/steam/apps/2990/header.jpg",
     "status": "Beta",
@@ -5910,10 +5994,10 @@
     "platform": "Amiga/PC, 1991–95",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://www.gamebrew.org/index.php?title=List_of_Switch_homebrew_games",
+    "repo": "https://github.com/usineur/f2bgl",
     "path": "",
     "stars": 0,
-    "description": "Amiga/PC, 1991–95 · Engine reimplementation (REminiscence), mainly usineur/Cpasjuste · usineur et al. · 2018–2021 · catalogue · pid p01198"
+    "description": "Amiga/PC, 1991–95 · Engine reimplementation (REminiscence), mainly usineur/Cpasjuste · usineur et al. · 2018–2021 · source · pid p01198"
   },
   {
     "name": "Forsaken",
@@ -5958,10 +6042,10 @@
     "platform": "PC, 1999",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/robzilla10001/switchports",
+    "repo": "https://github.com/NaGaa95/freespace2_nx",
     "path": "",
     "stars": 0,
-    "description": "PC, 1999 · FreeSpace 2 Open (freespace2_nx), NaGaa95 · NaGaa95 · v1.0.1, 28 Jun 2026 [SP] · catalogue · pid p01202"
+    "description": "PC, 1999 · FreeSpace 2 Open (freespace2_nx), NaGaa95 · NaGaa95 · v1.0.1, 28 Jun 2026 [SP] · source · pid p01202"
   },
   {
     "name": "Friday Night Funkin",
@@ -5973,7 +6057,7 @@
     "repo": "https://github.com/leleletus/Funkin",
     "path": "",
     "stars": 0,
-    "description": "PC (open-source), 2020 · Source port (unofficial) · leleletus · v1.2.0, 10 Dec 2026, full release ships Funkin.nro · source · pid p00928"
+    "description": "PC (open-source), 2020 · Source port (unofficial) · leleletus · v1.3.4, 31 Dec 2026, full release ships Funkin.nro · source · pid p00928"
   },
   {
     "name": "Friday Night Funkin",
@@ -6081,7 +6165,7 @@
     "repo": "https://github.com/StevensND/Gears-NX",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2006 · Static recompilation (ReXGlue, reNut/deko3d) · StevensND (Gears-NX) · v1.0.2, 25 Dec 2026, release ships gears-nx.nro; targets 30 FPS at stock clocks, 720p; own Xbox 360 copy (TU5) required · source · pid p00359"
+    "description": "Xbox 360, 2006 · Static recompilation (ReXGlue, reNut/deko3d) · StevensND (Gears-NX) · v1.0.1, 2 Dec 2026, release ships gears-nx.nro; targets 30 FPS at stock clocks, 720p; own Xbox 360 copy (TU5) required · source · pid p00359"
   },
   {
     "name": "Genshin Impact",
@@ -6150,10 +6234,10 @@
     "platform": "PS Vita, 2014 (orig. PS2, 2005)",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/Waffle565/God-Of-War-II-Native-Port",
+    "repo": "https://github.com/zqzhuhai-commits/God-Of-War-Switch",
     "path": "",
     "stars": 0,
-    "description": "PS Vita, 2014 (orig. PS2, 2005) · Static recompilation (vitaRT) · gerisson1996 (gow-collection-nx) · 1.4, 23 Nov 2026; additional port Waffle565 (God-Of-War-II-Native-Port), WIP, Build it yourself, a native port of the PS2 original with console-validated builds at about 49 to 51 FPS in crowd fights per its docs, no releases yet, additional port; additional port: zqzhuhai-commits (God-Of-War-Switch) v1.2, 16 Nov 2026, PS2 static recompilation (deko3d), gow.nro, additional port · source · pid p00693"
+    "description": "PS Vita, 2014 (orig. PS2, 2005) · Static recompilation (vitaRT) · gerisson1996 (gow-collection-nx) · 1.4, 23 Nov 2026; additional port: zqzhuhai-commits (God-Of-War-Switch) v1.2, 16 Nov 2026, PS2 static recompilation (deko3d), gow.nro, additional port · source · pid p00693"
   },
   {
     "name": "God of War II",
@@ -6225,7 +6309,7 @@
     "repo": "https://github.com/ArakiW/GT4-revisited-Switch",
     "path": "",
     "stars": 0,
-    "description": "PS2, 2004 · Static recompilation (GT4Recomp fork, deko3d) · MicleaChristian (GT4-revisited) · switch-v1.1, 11 Dec 2026, release ships gt4r.nro; Spec II build switch-specii-v1.2, 13 Dec 2026; Early; own game files required; additional ports: gt4-switch-native-port (nx-v0.4.2, repo deleted); ArakiW (GT4-revisited-Switch) v0.4.1-switch-r5, 29 Dec 2026, Early, a reworked fork with its own Switch releases, additional port; additional port radicalten (gt4-switch-native-port-MicleaChristian), WIP, Build it yourself, a copy of the native-port tree with its own build tree and the tag nx-v0.4.2, no releases, additional port · source · pid p00701"
+    "description": "PS2, 2004 · Static recompilation (GT4Recomp fork, deko3d) · MicleaChristian (GT4-revisited) · switch-v1.1, 11 Dec 2026, release ships gt4r.nro; Spec II build switch-specii-v1.2, 13 Dec 2026; Early; own game files required; additional ports: gt4-switch-native-port (nx-v0.4.2, repo deleted); ArakiW (GT4-revisited-Switch) v0.5.0-switch-r1, 29 Dec 2026, Early, a reworked fork with its own Switch releases, additional port; additional port radicalten (gt4-switch-native-port-MicleaChristian), WIP, Build it yourself, a copy of the native-port tree with its own build tree and the tag nx-v0.4.2, no releases, additional port · source · pid p00701"
   },
   {
     "name": "Granny",
@@ -6426,10 +6510,10 @@
     "platform": "Xbox 360, 2010",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/Boss-Shifu/haloreach-nx",
+    "repo": "https://github.com/Boss-Shifu/jeiloReachNX",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2010 · Static recompilation (ReXGlue) · Boss-Shifu (haloreach-nx) · WIP, build instructions only, no prebuilt build, no releases · source · pid p00366"
+    "description": "Xbox 360, 2010 · Static recompilation (ReXGlue) · Boss-Shifu (haloreach-nx) · WIP, build instructions only, no prebuilt build, no releases; additional port: Boss-Shifu (jeiloReachNX), WIP, Build it yourself, boots to the main menu on real hardware per its README, additional port · source · pid p00366"
   },
   {
     "name": "Handkerchief 2000",
@@ -6705,7 +6789,7 @@
     "repo": "https://github.com/hardran3/gunstarsNX",
     "path": "",
     "stars": 0,
-    "description": "Genesis, 1993 · Source port · hardran3 (gunstarsNX) · ws-beta, 30 Dec 2026, Early; prerelease ships gunstarsNX-switch.zip; boot, menu and gameplay on a real console at 60 fps per the README, own ROM required · source · pid p00605"
+    "description": "Genesis, 1993 · Source port · hardran3 (gunstarsNX) · ws-beta-2, 30 Dec 2026, Early; prerelease ships gunstarsNX-switch.zip; boot, menu and gameplay on a real console at 60 fps per the README, own ROM required · source · pid p00605"
   },
   {
     "name": "Hogs of War",
@@ -6877,7 +6961,7 @@
   },
   {
     "name": "Jak and Daxter: The Precursor Legacy",
-    "image": "",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Jak_and_Daxter_logo_black.svg/500px-Jak_and_Daxter_logo_black.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "status": "WIP",
     "platform": "PS2, 2001",
     "author": "StarkillerVv / Comunidad",
@@ -6981,7 +7065,7 @@
     "repo": "https://github.com/Eladerino/jsrf-encore-nx",
     "path": "",
     "stars": 0,
-    "description": "Xbox, 2002 (fan project) · Static recompilation · Eladerino · v0.7.3, 29 Dec 2026 · source"
+    "description": "Xbox, 2002 (fan project) · Static recompilation · Eladerino · v0.7.5, 29 Dec 2026 · source"
   },
   {
     "name": "Kameo: Elements of Power",
@@ -7062,10 +7146,10 @@
     "platform": "Arcade, 1994",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/Thorhax/Killer-Instinct-NX-Modern",
+    "repo": "https://github.com/Thorhax/KI-Ultimate-NX",
     "path": "",
     "stars": 0,
-    "description": "Arcade, 1994 · Static recompilation · Thorhax (Killer-Instinct-NX-Modern) · v1.1.1, 29 Sep 2026 · source · pid p00385"
+    "description": "Arcade, 1994 · Static recompilation · Thorhax (Killer-Instinct-NX-Modern) · v1.1.1, 29 Sep 2026; additional port: Thorhax (KI-Ultimate-NX), WIP, Installer, the KI Ultimate remake port, additional port · source · pid p00385"
   },
   {
     "name": "Killer Instinct 2",
@@ -7101,7 +7185,7 @@
     "repo": "https://github.com/fildicio/kh358-nx",
     "path": "",
     "stars": 0,
-    "description": "Nintendo DS, 2009 · Native port, fildicio (kh358-nx) · switch-v0.1.0-beta pre-release, 8 Dec 2026, WIP; tested on real hardware, ~30 FPS in the field, saves/touch work · Porter watch · source · pid p00747"
+    "description": "Nintendo DS, 2009 · Native port, fildicio (kh358-nx) · switch-v0.3.3-beta pre-release, 31 Dec 2026, WIP; tested on real hardware, ~30 FPS in the field, saves/touch work · Porter watch · source · pid p00747"
   },
   {
     "name": "Kirby Air Ride",
@@ -7284,6 +7368,18 @@
     "description": "Android (fan game), 2023 · Android loader · aks796 (lummm_nx) · v1.0.0, 14 Sep 2026; fan game · source · pid p00425"
   },
   {
+    "name": "Living With Sister: Monochrome Fantasy",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/2429860/header.jpg",
+    "status": "Beta",
+    "platform": "PC, 2023",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://gitlab.com/adou-nx/ImoutoFantasy-NX",
+    "path": "",
+    "stars": 0,
+    "description": "PC, 2023 · Source port · adou-nx (ImoutoFantasy-NX) · v0.1.0, 31 Dec 2026, Early; GitLab release ships ImoutoFantasy-NX-v0.1.0-nro.zip, own Steam copy required · source · pid p01418"
+  },
+  {
     "name": "The Lord of the Rings: The Return of the King",
     "image": "https://cdn.akamai.steamstatic.com/steam/apps/212500/header.jpg",
     "status": "Beta",
@@ -7330,6 +7426,18 @@
     "path": "",
     "stars": 0,
     "description": "SNES, 1997 · Source port (custom engine, SDL2/libnx) · alguembarbudo (lost-vikings-2-nx) · WIP, source build only, no releases yet, Build it yourself; the engine compiles to lost-vikings-2-nx.nro and runs the 47 SNES levels with one controllable viking per its status document; enemies, items and HUD still pending; DOS version supplies music and FMV · source · pid p01250"
+  },
+  {
+    "name": "Lost Life",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/2020180/header.jpg",
+    "status": "Beta",
+    "platform": "Flash, 2019",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://gitlab.com/adou-nx/LostLife-NX",
+    "path": "",
+    "stars": 0,
+    "description": "Flash, 2019 · Source port · adou-nx (LostLife-NX) · v0.1.0, 31 Dec 2026, Early; GitLab release ships LostLife-NX-v0.1.0-nro.zip, own Lost Life v1.52 files required · source · pid p01415"
   },
   {
     "name": "Lost Planet 3",
@@ -7557,7 +7665,7 @@
     "repo": "https://github.com/KawaiiBunga/KartPadNX",
     "path": "",
     "stars": 0,
-    "description": "Wii, 2008 · Static recompilation · KawaiiBunga (KartPadNX) · v0.6.3, 26 Dec 2026, Early, Installer · source · pid p00523"
+    "description": "Wii, 2008 · Static recompilation · KawaiiBunga (KartPadNX) · v0.6.4, 26 Dec 2026, Early, Installer · source · pid p00523"
   },
   {
     "name": "Wave Race 64",
@@ -7581,7 +7689,7 @@
     "repo": "https://github.com/xflipperkast/MKDS_RE_NX",
     "path": "",
     "stars": 0,
-    "description": "Nintendo DS · Static recompilation · xflipperkast (MKDS_RE_NX) · v1.0.4, 25 Dec 2026, full release ships MKDS_RE_NX-v1.0.4.nro; own European ROM required · source · pid p00430"
+    "description": "Nintendo DS · Static recompilation · xflipperkast (MKDS_RE_NX) · v1.0.5, 25 Dec 2026, full release ships MKDS_RE_NX-v1.0.4.nro; own European ROM required · source · pid p00430"
   },
   {
     "name": "Mario Kart: Super Circuit",
@@ -7605,19 +7713,19 @@
     "repo": "https://github.com/Yirr777/StarRoll-NX",
     "path": "",
     "stars": 0,
-    "description": "Nintendo 64, 1998 · Recompilation (RT64, NVK Vulkan) · Yirr777 (StarRoll-NX) · v0.1.3, 30 Dec 2026, Early; boots straight into the game and play-tested on real hardware per the README, the release ships StarRoll-switch.zip and a forwarder NSP; the game is also covered by StarRollTrilogy-NX (Yirr777), WIP, Build it yourself, one bundle covering Mario Party 1, 2 and 3 · source · pid p00433"
+    "description": "Nintendo 64, 1998 · Recompilation (RT64, NVK Vulkan) · Yirr777 (StarRoll-NX) · v0.1.5, 30 Dec 2026, Early; boots straight into the game and play-tested on real hardware per the README, the release ships StarRoll-switch.zip and a forwarder NSP; the game is also covered by StarRollTrilogy-NX (Yirr777), WIP, Build it yourself, one bundle covering Mario Party 1, 2 and 3 · source · pid p00433"
   },
   {
     "name": "Mario Party 2",
     "image": "",
-    "status": "WIP",
+    "status": "Beta",
     "platform": "Nintendo 64, 1999",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
     "repo": "https://github.com/Yirr777/StarRoll2-NX",
     "path": "",
     "stars": 0,
-    "description": "Nintendo 64, 1999 · Static recompilation · Yirr777 (StarRoll2-NX) · No releases yet, WIP, Build it yourself; switch/build.sh builds starroll2.nro from your own USA ROM; play-tested on real hardware per the README. Also: StarRollTrilogy-NX (Yirr777), WIP, Build it yourself, one bundle covering Mario Party 1, 2 and 3 · source · pid p00435"
+    "description": "Nintendo 64, 1999 · Static recompilation · Yirr777 (StarRoll2-NX) · v0.1.1, 30 Dec 2026, Early; the release ships StarRoll2-switch.zip and a forwarder NSP from your own USA ROM; play-tested on real hardware per the README. Also: StarRollTrilogy-NX (Yirr777), WIP, Build it yourself, one bundle covering Mario Party 1, 2 and 3 · source · pid p00435"
   },
   {
     "name": "Mario Party 3",
@@ -7674,10 +7782,10 @@
     "platform": "Xbox 360, 2007",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/nebadasSwifty/masseffect-nx",
+    "repo": "https://github.com/Chazq2023/ME1-NX",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2007 · Static recompilation (ReXGlue) · nebadasSwifty (masseffect-nx) · v0.3.0, 10 Dec 2026, release ships masseffect-nx.nro · source · pid p00374"
+    "description": "Xbox 360, 2007 · Static recompilation (ReXGlue) · nebadasSwifty (masseffect-nx) · v0.3.0, 10 Dec 2026, release ships masseffect-nx.nro; additional port: Chazq2023 (ME1-NX) v0.1.2, 31 Dec 2026, WIP, Build it yourself, first game only, its release ships only a forwarder NSP, additional port · source · pid p00374"
   },
   {
     "name": "Mass Effect 3",
@@ -8170,18 +8278,6 @@
     "path": "",
     "stars": 0,
     "description": "Xbox, 2003 · Static recompilation (xboxrecomp) · sBananz (STREETV2-NX) · v1.2.5, 1 Dec 2026, builder builds NBASV2NX.nro from your own PAL Xbox ISO; matches at full 50 FPS, widescreen, saves/music/commentary work per its README; v1.1.1 fixes controls dying on menu screens · source · pid p00248"
-  },
-  {
-    "name": "NCAA Football 14",
-    "image": "",
-    "status": "Beta",
-    "platform": "Xbox 360, 2013",
-    "author": "StarkillerVv / Comunidad",
-    "performance": "",
-    "repo": "https://github.com/16bryxn/ncaa14-nx",
-    "path": "",
-    "stars": 0,
-    "description": "Xbox 360, 2013 · Static recompilation (ReXGlue) · 16bryxn (ncaa14-nx) · v0.1.0, 12 Dec 2026, Early, plays for hours at 30 FPS per its README; the CFB Revamped mod works · source · pid p00249"
   },
   {
     "name": "Need for Speed II: Special Edition",
@@ -8697,7 +8793,7 @@
     "repo": "https://github.com/bryanthaboi/gen1recomp",
     "path": "",
     "stars": 0,
-    "description": "Game Boy, 1996 · Recreation (LÖVE2D) · bryanthaboi (gen1recomp) · v0.4.21, 28 Dec 2026, Early, release ships gen1recomp-0.4.21-switch.zip · source · pid p00467"
+    "description": "Game Boy, 1996 · Recreation (LÖVE2D) · bryanthaboi (gen1recomp) · v0.4.35, 31 Dec 2026, Early, release ships gen1recomp-0.4.35-switch.zip · source · pid p00467"
   },
   {
     "name": "Pokémon",
@@ -9354,10 +9450,10 @@
     "platform": "PC, 2018",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/Lazzarov/Colony-NX",
+    "repo": "https://github.com/etonedemid/rimworld-nx",
     "path": "",
     "stars": 0,
-    "description": "PC, 2018 · Native port · Lazzarov (Colony-NX) · v0.20.26-beta.5, 22 Dec 2026, Early, release ships a Windows installer that builds a personal package (RimWorld.nsp plus RimWorld.nro) from your own RimWorld 1.7.5021 rev1365 copy; base game runs locally on Switch, 29.5 FPS average in a small colony per the GBAtemp release post; DLC and Workshop disabled · source · pid p01018"
+    "description": "PC, 2018 · Native port · Lazzarov (Colony-NX) · v0.20.26-beta.5, 22 Dec 2026, Early, release ships a Windows installer that builds a personal package (RimWorld.nsp plus RimWorld.nro) from your own RimWorld 1.7.5021 rev1365 copy; base game runs locally on Switch, 29.5 FPS average in a small colony per the GBAtemp release post; DLC and Workshop disabled; additional port: etonedemid (rimworld-nx) v0.1.0, 31 Dec 2026, Early, runs the Linux ARM64 build through the author lxnx runtime, additional port · source · pid p01018"
   },
   {
     "name": "Road Rash: Jailbreak",
@@ -9550,6 +9646,18 @@
     "path": "",
     "stars": 0,
     "description": "SNES, 1995 · Native recompilation (snesrecomp) · Thorhax (SecretOfEvermore-NX) · v1.1.2, 13 Dec 2026, release ships SecretOfEvermore.nro built from your own ROM; hardware-verified, locked 60 FPS, 16:9, 2-player co-op · source · pid p00754"
+  },
+  {
+    "name": "Secret of Mana",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/637670/header.jpg",
+    "status": "Beta",
+    "platform": "SNES, 1993",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/djaysan/midge-mallet",
+    "path": "",
+    "stars": 0,
+    "description": "SNES, 1993 · Decompilation · djaysan (midge-mallet) · v0.2.3, 31 Dec 2026, Early; release ships midge-mallet-0.2.3.nro, own ROM required; 60 fps on a handheld Switch per the README, game not finished with it yet · source · pid p01406"
   },
   {
     "name": "SegaSonic the Hedgehog",
@@ -9753,7 +9861,7 @@
     "repo": "https://github.com/samuelcaldas/sims2-switch-recomp",
     "path": "",
     "stars": 0,
-    "description": "PC, 2004 · Static recompilation · samuelcaldas (sims2-switch-recomp) · No releases yet, 30 Dec 2026, WIP; experimental, hardware play sessions logged but slow and crash prone · source"
+    "description": "PC, 2004 · Static recompilation · samuelcaldas (sims2-switch-recomp) · No releases yet, 30 Dec 2026, WIP; experimental, hardware play sessions logged but slow and crash prone · source · pid p01385"
   },
   {
     "name": "SiN",
@@ -9849,7 +9957,7 @@
     "repo": "https://github.com/FridiNaTor1/SafeHouse",
     "path": "",
     "stars": 0,
-    "description": "PS2 · Recompilation / adaptation · FridiNaTor1 (SafeHouse) · v0.5.517, 30 Dec 2026, Early; additional port: SlyC00per (sly1-nx) v1.0.0, 26 Nov 2026, WIP, source only · source · pid p00718"
+    "description": "PS2 · Recompilation / adaptation · FridiNaTor1 (SafeHouse) · v0.6.531, 31 Dec 2026, Early; additional port: SlyC00per (sly1-nx) v1.0.0, 26 Nov 2026, WIP, source only · source · pid p00718"
   },
   {
     "name": "Sonic & All-Stars Racing Transformed",
@@ -10029,7 +10137,7 @@
     "repo": "https://github.com/teclilla18/sonic-riders-recomp",
     "path": "",
     "stars": 0,
-    "description": "GameCube, 2006 · Recompilation · teclilla18 (sonic-riders-recomp) · v0.16.7, 29 Dec 2026, Early, Installer, release ships SonicRiders-Switch-Setup-v0.16.7.zip · source · pid p00650"
+    "description": "GameCube, 2006 · Recompilation · teclilla18 (sonic-riders-recomp) · v0.16.9, 29 Dec 2026, Early, Installer, release ships SonicRiders-Switch-Setup-v0.16.7.zip · source · pid p00650"
   },
   {
     "name": "Sonic Robo Blast 2",
@@ -10128,6 +10236,18 @@
     "description": "Android · Android wrapper · boraeskicioglu (stt16bit_nx) · 1.0.0, 29 Jun 2026, own APK v1.2.8 required (free on GameJolt) · source · pid p00670"
   },
   {
+    "name": "Saint Seiya: Sanctuary Battle",
+    "image": "",
+    "status": "WIP",
+    "platform": "PlayStation 3, 2011",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://github.com/jcdark/Saint-Seiya-PS3Recomp-BLUS31004",
+    "path": "",
+    "stars": 0,
+    "description": "PlayStation 3, 2011 · Static recompilation · jcdark (Saint-Seiya-PS3Recomp-BLUS31004) · No releases yet, 31 Dec 2026, WIP, Build it yourself; Switch build section in the repo, final NRO link untested per the README · source · pid p01413"
+  },
+  {
     "name": "SoulCalibur",
     "image": "https://cdn.akamai.steamstatic.com/steam/apps/544750/header.jpg",
     "status": "Beta",
@@ -10221,7 +10341,7 @@
     "repo": "https://github.com/Zumoly/smwos-nx",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2008 · Static recompilation (deko3d) · Zumoly (smwos-nx) · v0.1.29, 27 Dec 2026, Early, Build it yourself; the release ships only a teaser video, you build from your own Xbox 360 disc; plays on console at a median 29.9 fps at the 30 fps cap, not finished start to finish · source · pid p00050"
+    "description": "Xbox 360, 2008 · Static recompilation (deko3d) · Zumoly (smwos-nx) · v0.1.30, 27 Dec 2026, Early, Build it yourself; the release ships only a teaser video, you build from your own Xbox 360 disc; plays on console at a median 29.9 fps at the 30 fps cap, not finished start to finish · source · pid p00050"
   },
   {
     "name": "Splatterhouse",
@@ -10245,7 +10365,7 @@
     "repo": "https://github.com/jackunodev/spore-nx",
     "path": "",
     "stars": 0,
-    "description": "PC, 2008 · Source port · jackunodev (spore-nx) · No releases yet, 30 Dec 2026, WIP; source port built from your own PC copy · source"
+    "description": "PC, 2008 · Source port · jackunodev (spore-nx) · No releases yet, 30 Dec 2026, WIP; source port built from your own PC copy · source · pid p01386"
   },
   {
     "name": "Splinter Cell: Blacklist",
@@ -10370,14 +10490,14 @@
   {
     "name": "Star Fox Adventures",
     "image": "",
-    "status": "WIP",
+    "status": "Beta",
     "platform": "GameCube, 2002",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
-    "repo": "https://github.com/digdat0/sfa-nx",
+    "repo": "https://github.com/djaysan/blue-grubtub",
     "path": "",
     "stars": 0,
-    "description": "GameCube, 2002 · Native port (Foxhollow / SFA decompilation) · digdat0 (sfa-nx) · v1.0.9, 17 Dec 2026, release ships SFA-NX.nro plus shader pack; own GameCube disc image required · source · pid p00481"
+    "description": "GameCube, 2002 · Native port (Foxhollow / SFA decompilation) · digdat0 (sfa-nx) · v1.0.9, 17 Dec 2026, release ships SFA-NX.nro plus shader pack; own GameCube disc image required; additional port: djaysan (blue-grubtub) v0.4.0, 31 Dec 2026, Early, additional port · source · pid p00481"
   },
   {
     "name": "Star Trek Voyager: Elite Force Holomatch",
@@ -10689,7 +10809,7 @@
     "repo": "https://github.com/lucasliet/BattleShip-remix",
     "path": "",
     "stars": 0,
-    "description": "N64, fan expansion (Smash Remix 2.0.1) · Decompilation port (BattleShip-Remix, built on BattleShip) · lucasliet · v2.0.1-port.18, 26 Dec 2026, 16 Nov 2026 · source · pid p00984"
+    "description": "N64, fan expansion (Smash Remix 2.0.1) · Decompilation port (BattleShip-Remix, built on BattleShip) · lucasliet · v2.0.1-port.21, 31 Dec 2026, 16 Nov 2026 · source · pid p00984"
   },
   {
     "name": "Super Smash Bros. Melee",
@@ -11064,18 +11184,6 @@
     "description": "PS1/Saturn/PC, 1996 · Engine reimplementation (OpenLara) · XProger · 8.01.21, 8 Jan 2019 · source · pid p01347"
   },
   {
-    "name": "Tony Hawks Pro Skater 4",
-    "image": "https://cdn.akamai.steamstatic.com/steam/apps/2545710/header.jpg",
-    "status": "WIP",
-    "platform": "Xbox, 2002",
-    "author": "StarkillerVv / Comunidad",
-    "performance": "",
-    "repo": "https://github.com/Horraizer/th4_switch",
-    "path": "",
-    "stars": 0,
-    "description": "Xbox, 2002 · Static recompilation · Horraizer (th4_switch) · v0.1, 30 Dec 2026, WIP, Build it yourself; release contains no NRO, built locally from your own Xbox copy, Switch frame rates unverified per the README · source"
-  },
-  {
     "name": "Tony Hawks Underground 2",
     "image": "",
     "status": "WIP",
@@ -11193,7 +11301,7 @@
     "repo": "https://github.com/guivillar/uncharted-golden-abyss-nx",
     "path": "",
     "stars": 0,
-    "description": "PlayStation Vita, 2011 · Static recompilation · guivillar (uncharted-golden-abyss-nx) · v0.13.0, 30 Dec 2026, WIP, Build it yourself; release ships no assets, prologue played on a real Mariko at 30 fps per the project, rest of the campaign untested · source"
+    "description": "PlayStation Vita, 2011 · Static recompilation · guivillar (uncharted-golden-abyss-nx) · v0.13.0, 30 Dec 2026, WIP, Build it yourself; release ships no assets, prologue played on a real Mariko at 30 fps per the project, rest of the campaign untested · source · pid p01390"
   },
   {
     "name": "Tyrian",
@@ -11265,7 +11373,7 @@
     "repo": "https://github.com/dxmxlxtxxn/undress-tournament-switch",
     "path": "",
     "stars": 0,
-    "description": "PC, 2019 · Native port (Unity) · dxmxlxtxxn (undress-tournament-switch) · No releases yet, 30 Dec 2026, WIP; source builds a native NRO from your own Steam copy, adults only · source"
+    "description": "PC, 2019 · Native port (Unity) · dxmxlxtxxn (undress-tournament-switch) · No releases yet, 30 Dec 2026, WIP; source builds a native NRO from your own Steam copy, adults only · source · pid p01396"
   },
   {
     "name": "Undertale Yellow",
@@ -11436,6 +11544,18 @@
     "description": "Xbox, 2001 · Decompilation · ChupathingyCE · build-6, 30 Oct 2026; additional port: Jmesmykil (NxHalo) v0.2.9.9-switch-unified37-deko-preview, 26 Oct 2026, experimental preview NSP, tested on a real Switch 1, additional port · source"
   },
   {
+    "name": "Winter Memories",
+    "image": "https://cdn.akamai.steamstatic.com/steam/apps/2495450/header.jpg",
+    "status": "Beta",
+    "platform": "PC, 2023",
+    "author": "StarkillerVv / Comunidad",
+    "performance": "",
+    "repo": "https://gitlab.com/adou-nx/WinterMemories-NX",
+    "path": "",
+    "stars": 0,
+    "description": "PC, 2023 · Source port · adou-nx (WinterMemories-NX) · v0.1.0, 31 Dec 2026, Early; GitLab release ships WinterMemories-NX-v0.1.0-nro.zip, own Steam copy required · source · pid p01416"
+  },
+  {
     "name": "Wheres My Water?",
     "image": "",
     "status": "WIP",
@@ -11498,14 +11618,14 @@
   {
     "name": "Wolfenstein: The New Order",
     "image": "https://cdn.akamai.steamstatic.com/steam/apps/612880/header.jpg",
-    "status": "WIP",
+    "status": "Beta",
     "platform": "Xbox 360, 2014",
     "author": "StarkillerVv / Comunidad",
     "performance": "",
     "repo": "https://github.com/ipungsx/wolfensteinTNOX360-Port-Switch",
     "path": "",
     "stars": 0,
-    "description": "Xbox 360, 2014 · Static recompilation (ReXGlue, deko3d) · ipungsx (wolfensteinTNOX360-Port-Switch) · WIP 0.3.8, no releases, source-build only; boots to the menu and Chapter 1 gameplay per its README; own four Xbox 360 discs required · source · pid p00160"
+    "description": "Xbox 360, 2014 · Static recompilation (ReXGlue, deko3d) · ipungsx (wolfensteinTNOX360-Port-Switch) · v0.6.1, 31 Dec 2026, Early, first public build; release ships wtno-nx.nro; boots to the menu and Chapter 1 gameplay per its README; own four Xbox 360 discs required · source · pid p00160"
   },
   {
     "name": "Wolfenstein 3D",
